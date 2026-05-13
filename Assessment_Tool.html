@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessment Design Tool | CFE at American University</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ── THEME VARIABLES ─────────────────────────────────────── */
+    :root {
+      --bg:             #f5f7fc;
+      --surface:        #ffffff;
+      --surface-raised: #eef2fb;
+      --text-primary:   #1a2847;
+      --text-secondary: #3d5278;
+      --text-muted:     #6b82a0;
+      --accent:         #2358CF;
+      --accent-hover:   #8AACF8;
+      --accent-subtle:  #eef4ff;
+      --border:         #cdd8ef;
+      --shadow-sm:      0 1px 4px rgba(35,88,207,.07);
+      --shadow-md:      0 4px 18px rgba(35,88,207,.11);
+      --shadow-lg:      0 8px 32px rgba(35,88,207,.14);
+      --pill-low-bg:    #d6f5d6; --pill-low-tx:   #1a5c20;
+      --pill-med-bg:    #fff4cc; --pill-med-tx:   #7a5200;
+      --pill-hi-bg:     #fde0e0; --pill-hi-tx:    #8b1a1a;
+    }
+    [data-theme="dark"] {
+      --bg:             #0d1b2e;
+      --surface:        #122040;
+      --surface-raised: #192e50;
+      --text-primary:   #dce6f5;
+      --text-secondary: #9cb4d4;
+      --text-muted:     #5d7a9a;
+      --accent:         #8AACF8;
+      --accent-hover:   #adc8ff;
+      --accent-subtle:  #192e50;
+      --border:         #1e3560;
+      --shadow-sm:      0 1px 4px rgba(0,0,0,.25);
+      --shadow-md:      0 4px 18px rgba(0,0,0,.35);
+      --shadow-lg:      0 8px 32px rgba(0,0,0,.45);
+      --pill-low-bg:    #163d1a; --pill-low-tx:   #7dd87d;
+      --pill-med-bg:    #3d3000; --pill-med-tx:   #f0c040;
+      --pill-hi-bg:     #3d1414; --pill-hi-tx:    #f08080;
+    }
+
+    /* ── RESET & BASE ────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.65;
+      transition: background .3s, color .3s;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ──────────────────────────────────────────────── */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 3px solid var(--accent);
+      padding: .9rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky; top: 0; z-index: 200;
+      box-shadow: var(--shadow-md);
+    }
+    .header-left { display: flex; align-items: center; gap: 1.25rem; }
+    .logo-container { height: 46px; display: flex; align-items: center; flex-shrink: 0; }
+    .logo-container svg { height: 46px; width: auto; }
+    .logo-light { display: block; }
+    .logo-dark  { display: none; }
+    [data-theme="dark"] .logo-light { display: none; }
+    [data-theme="dark"] .logo-dark  { display: block; }
+    .header-divider {
+      width: 1px; height: 32px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+    .header-title {
+      font-size: .78rem; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .header-sub {
+      font-size: .68rem; font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: .06em;
+    }
+    .theme-btn {
+      background: var(--surface-raised);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: .45rem 1rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .73rem; font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: .05em;
+      cursor: pointer;
+      display: flex; align-items: center; gap: .45rem;
+      transition: border-color .2s, color .2s;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── MAIN LAYOUT ─────────────────────────────────────────── */
+    main { max-width: 1180px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+
+    .tool-intro { margin-bottom: 2rem; max-width: 700px; }
+    .tool-intro h1 {
+      font-size: 1.9rem; font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -.03em;
+      line-height: 1.15;
+      margin-bottom: .5rem;
+    }
+    .tool-intro p {
+      font-size: .88rem; font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .tool-body {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    /* ── FORM PANEL ──────────────────────────────────────────── */
+    .form-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-eyebrow {
+      font-size: .65rem; font-weight: 800;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: .6rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.1rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block;
+      font-size: .74rem; font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: .35rem;
+      letter-spacing: .025em;
+    }
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: .55rem .8rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .83rem;
+      color: var(--text-primary);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-group select {
+      appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%232358CF' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right .75rem center;
+      padding-right: 2rem;
+      cursor: pointer;
+    }
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(35,88,207,.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 88px; line-height: 1.55; }
+
+    .form-divider { border: none; border-top: 1px solid var(--border); margin: 1.4rem 0; }
+
+    /* ── FOUR ROLES SELECTOR ─────────────────────────────────── */
+    .roles-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: .65rem; margin-bottom: 1.4rem;
+    }
+    .role-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: .85rem .9rem;
+      cursor: pointer;
+      transition: border-color .2s, background .2s, box-shadow .2s;
+      background: var(--bg);
+      display: block;
+      position: relative;
+    }
+    .role-card input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+    .role-card:hover { border-color: var(--accent); background: var(--accent-subtle); }
+    .role-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-subtle);
+      box-shadow: 0 0 0 2px rgba(35,88,207,.18);
+    }
+    .role-num {
+      font-size: .6rem; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .15rem;
+    }
+    .role-name {
+      font-size: .8rem; font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: .15rem; line-height: 1.25;
+    }
+    .role-tag {
+      font-size: .71rem; font-weight: 400;
+      color: var(--text-secondary); line-height: 1.4;
+    }
+
+    /* ── GENERATE BUTTON ─────────────────────────────────────── */
+    .generate-btn {
+      display: block; width: 100%;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 8px;
+      padding: .85rem 1.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .83rem; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, box-shadow .2s, transform .15s;
+    }
+    .generate-btn:hover {
+      background: #1a45a8;
+      box-shadow: 0 4px 18px rgba(35,88,207,.32);
+      transform: translateY(-1px);
+    }
+    .generate-btn:active { transform: translateY(0); }
+
+    /* ── SIDEBAR ─────────────────────────────────────────────── */
+    .sidebar {
+      position: sticky; top: 82px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-heading {
+      font-size: .63rem; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent);
+      padding-bottom: .8rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: .9rem;
+    }
+    .sidebar-role { margin-bottom: .9rem; }
+    .sidebar-role:last-of-type { margin-bottom: 0; }
+    .sidebar-role-num {
+      font-size: .6rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: .1rem;
+    }
+    .sidebar-role-name {
+      font-size: .78rem; font-weight: 700;
+      color: var(--accent); margin-bottom: .2rem;
+    }
+    .sidebar-role-desc {
+      font-size: .74rem; font-weight: 400;
+      color: var(--text-secondary); line-height: 1.55;
+    }
+    .sidebar-divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+    .sidebar-note {
+      font-size: .71rem; color: var(--text-muted); line-height: 1.55;
+    }
+
+    /* ── OUTPUT SECTION ──────────────────────────────────────── */
+    .output-section { margin-top: 2.5rem; display: none; }
+    .output-section.visible { display: block; }
+
+    .output-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.4rem; flex-wrap: wrap; gap: .75rem;
+    }
+    .output-title {
+      font-size: .65rem; font-weight: 800;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .output-context {
+      font-size: .78rem; color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ── CARDS GRID ──────────────────────────────────────────── */
+    .cards-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.1rem; margin-bottom: 1.75rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: box-shadow .2s;
+      display: flex; flex-direction: column; gap: .7rem;
+    }
+    .card:hover { box-shadow: var(--shadow-md); }
+    .card-type {
+      font-size: .6rem; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .card-title {
+      font-size: .97rem; font-weight: 700;
+      color: var(--text-primary); line-height: 1.3;
+    }
+    .card-chips {
+      display: flex; flex-wrap: wrap; gap: .35rem;
+    }
+    .chip {
+      font-size: .66rem; font-weight: 600;
+      padding: .18rem .55rem; border-radius: 4px;
+      background: var(--surface-raised);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .card-desc {
+      font-size: .8rem; color: var(--text-secondary);
+      line-height: 1.7; flex: 1;
+    }
+    .card-scaffold {
+      font-size: .77rem; color: var(--text-secondary);
+      border-left: 3px solid var(--accent);
+      padding-left: .7rem; line-height: 1.6;
+    }
+    .card-ai-note {
+      font-size: .75rem; color: var(--text-secondary);
+      background: var(--accent-subtle);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: .7rem .85rem;
+      line-height: 1.6;
+    }
+    .card-ai-note-label {
+      font-size: .6rem; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .25rem;
+    }
+    .card-footer {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding-top: .6rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap; gap: .4rem;
+    }
+    .risk-pill {
+      font-size: .65rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      padding: .2rem .65rem; border-radius: 4px;
+    }
+    .risk-pill.low { background: var(--pill-low-bg); color: var(--pill-low-tx); }
+    .risk-pill.medium { background: var(--pill-med-bg); color: var(--pill-med-tx); }
+    .risk-pill.high { background: var(--pill-hi-bg); color: var(--pill-hi-tx); }
+    .risk-note { font-size: .7rem; color: var(--text-muted); }
+    .copy-card-btn {
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: .2rem .6rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .67rem; font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer; transition: border-color .2s, color .2s;
+      letter-spacing: .04em;
+    }
+    .copy-card-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── SPARK SECTION ───────────────────────────────────────── */
+    .spark-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .spark-section h3 {
+      font-size: .63rem; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .4rem;
+    }
+    .spark-intro {
+      font-size: .82rem; color: var(--text-secondary);
+      line-height: 1.7; margin-bottom: 1.1rem;
+    }
+    .spark-list {
+      list-style: none;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: .65rem;
+    }
+    .spark-list li {
+      background: var(--surface-raised);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 7px 7px 0;
+      padding: .7rem .9rem;
+      font-size: .78rem; color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ── PROMPT SECTION ──────────────────────────────────────── */
+    .prompt-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .prompt-section h3 {
+      font-size: .63rem; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .4rem;
+    }
+    .prompt-intro {
+      font-size: .82rem; color: var(--text-secondary);
+      line-height: 1.7; margin-bottom: 1rem;
+    }
+    .prompt-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .77rem; color: var(--text-secondary);
+      line-height: 1.75;
+      white-space: pre-wrap;
+      max-height: 300px; overflow-y: auto;
+      margin-bottom: .9rem;
+    }
+
+    /* ── NEXT STEPS SECTION ──────────────────────────────────── */
+    .next-steps {
+      background: var(--accent-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      margin-bottom: 1.75rem;
+    }
+    .next-steps h3 {
+      font-size: .63rem; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .4rem;
+    }
+    .next-steps p {
+      font-size: .82rem; color: var(--text-secondary);
+      line-height: 1.7; margin-bottom: 1.1rem;
+    }
+    .next-steps-btns { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+    .cfe-email {
+      font-size: .8rem; font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .cfe-email strong { color: var(--text-primary); font-weight: 700; }
+
+    /* ── BUTTONS ─────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .76rem; font-weight: 800;
+      letter-spacing: .07em; text-transform: uppercase;
+      padding: .65rem 1.4rem; border-radius: 8px;
+      cursor: pointer; border: none;
+      text-decoration: none;
+      transition: background .2s, box-shadow .2s, transform .15s, border-color .2s, color .2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover {
+      background: #1a45a8;
+      box-shadow: 0 4px 16px rgba(35,88,207,.3);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+    .btn-outline:hover {
+      background: var(--accent-subtle);
+      box-shadow: 0 2px 10px rgba(35,88,207,.15);
+    }
+    .download-bar {
+      display: flex; justify-content: flex-end;
+      margin-bottom: 1rem;
+    }
+
+    /* ── LEARNING OUTCOME DISPLAY ────────────────────────────── */
+    .lo-display {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 1.1rem 1.4rem;
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .lo-label {
+      font-size: .6rem; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .35rem;
+    }
+    .lo-text {
+      font-size: .88rem; font-weight: 500;
+      color: var(--text-primary); line-height: 1.65;
+      font-style: italic;
+    }
+    .print-header { display: none; }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────── */
+    @media (max-width: 920px) {
+      .tool-body { grid-template-columns: 1fr; }
+      .sidebar { position: static; order: -1; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .spark-list { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      main { padding: 1.5rem 1rem 3rem; }
+      .roles-grid { grid-template-columns: 1fr; }
+      .site-header { padding: .75rem 1rem; }
+      .logo-zone { width: 140px; }
+    }
+
+    /* ── PRINT STYLES ────────────────────────────────────────── */
+    @media print {
+      body { background: #fff !important; color: #1a2847 !important; }
+      .site-header, .tool-intro, .tool-body,
+      .output-topbar .btn, .copy-card-btn, .card-footer .btn,
+      .prompt-section .btn, .next-steps-btns,
+      .download-bar, .theme-btn { display: none !important; }
+      .output-section { display: block !important; margin-top: 0; }
+      .print-header {
+        display: block !important;
+        padding-bottom: .75rem;
+        border-bottom: 2pt solid #2358CF;
+        margin-bottom: 1.25rem;
+      }
+      .print-header-title {
+        font-size: 13pt; font-weight: 900;
+        color: #2358CF; margin-bottom: 4pt;
+        letter-spacing: -.01em;
+      }
+      .print-header-meta { font-size: 8.5pt; color: #3d5278; line-height: 1.6; }
+      .output-topbar { display: none !important; }
+      .card, .spark-section, .prompt-section, .next-steps {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1pt solid #cdd8ef !important;
+      }
+      .cards-grid { grid-template-columns: 1fr 1fr; }
+      .spark-list { grid-template-columns: 1fr; }
+      .next-steps-btns { display: none; }
+      .prompt-box { max-height: none; overflow: visible; }
+      a { color: #2358CF; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-left">
+    <a href="https://edspace.american.edu/cfe/" target="_blank" class="logo-container" style="text-decoration:none;">
+      <svg class="logo-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556 173"><defs><style>.st0{fill:#03519f}.st1{fill:#2a2f70}.st2{fill:#df263d}</style></defs><g><path class="st1" d="M77.55,39.56h-3.34l-.67,1.52h-3.31l5.58-11.68h.15l5.58,11.68h-3.31l-.69-1.52ZM75.1,37.38h1.58c-.27-.67-.69-1.73-.78-2.15h-.03c-.09.42-.5,1.47-.78,2.15Z"/><path class="st1" d="M87.36,35.76v5.31h-3.03v-11.68h.08l5.47,4.74,5.46-4.74h.09v11.68h-3.05v-5.31l-2.5,2.13-2.52-2.13Z"/><path class="st1" d="M99.29,29.55h7.35v2.82h-4.16v1.54h3.57v2.64h-3.57v1.71h4.39v2.82h-7.58v-11.52Z"/><path class="st1" d="M115.8,41.08l-1.62-3.59h-.9v3.59h-3.11v-11.52h4.13c2.7,0,4.6,1.33,4.6,4.05,0,1.63-.73,2.74-1.94,3.35l2.13,4.13h-3.31ZM113.28,32.37v2.46h1.19c.64,0,1.22-.29,1.22-1.23s-.58-1.23-1.22-1.23h-1.19Z"/><path class="st1" d="M125.53,41.08h-3.19v-11.52h3.19v11.52Z"/><path class="st1" d="M134.71,29.31c1.4,0,2.36.34,3.12.75v3.04c-.59-.32-1.52-.74-2.81-.74-1.95,0-2.97,1.42-2.97,2.95s.99,2.95,2.8,2.95c1.39,0,2.41-.4,3.05-.74v3.07c-.76.42-2.03.72-3.35.72-3.29,0-5.7-2.66-5.7-6s2.41-6,5.85-6Z"/><path class="st1" d="M147.53,39.56h-3.34l-.67,1.52h-3.31l5.58-11.68h.15l5.58,11.68h-3.31l-.69-1.52ZM145.08,37.38h1.59c-.27-.67-.69-1.73-.78-2.15h-.03c-.09.42-.5,1.47-.78,2.15Z"/><path class="st1" d="M157.42,35.91v5.17h-3.11v-11.68h.15l6.28,5.33v-5.17h3.12v11.69h-.14l-6.31-5.33Z"/><path class="st1" d="M172.24,29.55h3.19v6.8c0,1.22.56,1.9,1.74,1.9s1.74-.69,1.74-1.9v-6.8h3.2v7.17c0,2.74-1.81,4.59-4.94,4.59s-4.92-1.86-4.92-4.59v-7.17Z"/><path class="st1" d="M189.01,35.91v5.17h-3.11v-11.68h.15l6.28,5.33v-5.17h3.12v11.69h-.14l-6.31-5.33Z"/><path class="st1" d="M202.53,41.08h-3.19v-11.52h3.19v11.52Z"/><path class="st1" d="M213.26,29.55h3.51l-5.73,11.69h-.15l-5.75-11.69h3.52l1.36,3.06c.38.85.78,1.79.93,2.38h.03c.15-.59.55-1.54.93-2.38l1.36-3.06Z"/><path class="st1" d="M219.39,29.55h7.35v2.82h-4.16v1.54h3.57v2.64h-3.57v1.71h4.39v2.82h-7.58v-11.52Z"/><path class="st1" d="M235.91,41.08l-1.62-3.59h-.9v3.59h-3.11v-11.52h4.13c2.7,0,4.6,1.33,4.6,4.05,0,1.63-.73,2.74-1.94,3.35l2.13,4.13h-3.31ZM233.39,32.37v2.46h1.19c.64,0,1.22-.29,1.22-1.23s-.58-1.23-1.22-1.23h-1.19Z"/><path class="st1" d="M250.14,37.81c0,2.19-1.55,3.51-4.42,3.51-1.23,0-2.5-.24-3.35-.62v-3.2c1.02.59,2.24.91,3.19.91s1.48-.18,1.48-.59c0-.48-.72-.7-1.89-1.18-1.77-.72-3.02-1.49-3.02-3.7s1.69-3.62,4.3-3.62c1.1,0,2.23.21,2.99.54v3.07c-.67-.46-1.69-.74-2.71-.74-.9,0-1.45.27-1.45.74,0,.42.67.7,1.78,1.18,1.77.77,3.11,1.55,3.11,3.7Z"/><path class="st1" d="M256.56,41.08h-3.19v-11.52h3.19v11.52Z"/><path class="st1" d="M268.45,29.55v2.82h-2.8v8.71h-3.2v-8.71h-2.8v-2.82h8.81Z"/><path class="st1" d="M274.48,41.08v-4.35l-4.01-7.17h3.63l1.98,3.99,1.98-3.99h3.63l-4.01,7.17v4.35h-3.2Z"/></g><g><path class="st0" d="M49.72,47.99c4.88,0,8.21,1.11,10.86,2.49v10.07c-2.07-1.06-5.3-2.44-9.75-2.44-6.78,0-10.33,4.72-10.33,9.75s3.44,9.75,9.75,9.75c4.82,0,8.37-1.32,10.6-2.44v10.17c-2.65,1.38-7.05,2.38-11.66,2.38-11.45,0-19.82-8.8-19.82-19.87s8.37-19.87,20.35-19.87Z"/><path class="st0" d="M89.84,72.11c0,1.7-.21,3.29-.32,3.76h-15.1c.48,2.07,2.49,2.92,5.51,2.92,3.92,0,8.06-1.17,8.8-1.43v8.9c-1.27.53-4.82,1.48-9.86,1.48-9.86,0-15.63-5.99-15.63-14.04s6.04-14.04,13.94-14.04c8.53,0,12.67,5.83,12.67,12.45ZM77.07,67.87c-1.85,0-2.76,1.43-2.76,3.39h5.41c.11-1.96-.79-3.39-2.65-3.39Z"/><path class="st0" d="M120.84,86.94h-10.81v-14.94c0-1.64-.9-2.65-2.23-2.65-2.28,0-3.66,1.7-3.66,4.24v13.35h-10.81v-26.5h9.75l.32,2.38c.11.74-.05,1.22-.21,1.64h.11c1.22-2.49,4.77-4.82,8.21-4.82,5.41,0,9.33,3.39,9.33,10.76v16.53Z"/><path class="st0" d="M123.39,60.45h3.18v-7.95h10.49v7.95h6.09v8.27h-6.09v7.68c0,2.01,1.54,2.54,2.92,2.54,1.64,0,3.13-.58,4.03-1.01v8.64c-1.22.53-3.87,1.17-7.47,1.17-5.35,0-10.12-2.7-10.12-9.96v-9.06h-3.02v-8.27Z"/><path class="st0" d="M172.25,72.11c0,1.7-.21,3.29-.32,3.76h-15.1c.48,2.07,2.49,2.92,5.51,2.92,3.92,0,8.06-1.17,8.8-1.43v8.9c-1.27.53-4.82,1.48-9.86,1.48-9.86,0-15.63-5.99-15.63-14.04s6.04-14.04,13.94-14.04c8.53,0,12.67,5.83,12.67,12.45ZM159.48,67.87c-1.85,0-2.76,1.43-2.76,3.39h5.41c.11-1.96-.79-3.39-2.65-3.39Z"/><path class="st0" d="M175.75,60.45h9.75l.42,3.02c1.59-1.96,4.45-3.82,7.47-3.82.9,0,1.75.11,1.75.11v10.55s-.79-.42-2.07-.42c-2.97,0-6.52,1.54-6.52,6.04v11.02h-10.81v-26.5Z"/><path class="st0" d="M209.46,60.45h3.44v-1.8c0-6.52,4.08-10.65,12.24-10.65,1.8,0,3.29.21,3.82.32v9.01c-.48-.16-1.38-.37-2.7-.37-2.12,0-3.5,1.01-3.5,3.02v.48h5.41v8.27h-4.88v18.23h-10.81v-18.23h-3.02v-8.27Z"/><path class="st0" d="M229.76,73.7c0-8.06,6.09-14.04,14.57-14.04s14.57,5.99,14.57,14.04-6.09,14.04-14.57,14.04-14.57-5.99-14.57-14.04ZM239.83,73.7c0,3.18,2.07,5.14,4.5,5.14s4.5-1.96,4.5-5.14-2.07-5.14-4.5-5.14-4.5,1.96-4.5,5.14Z"/><path class="st0" d="M262.35,60.45h9.75l.42,3.02c1.59-1.96,4.45-3.82,7.47-3.82.9,0,1.75.11,1.75.11v10.55s-.79-.42-2.07-.42c-2.97,0-6.52,1.54-6.52,6.04v11.02h-10.81v-26.5Z"/></g><g><path class="st2" d="M81.19,92.77h24.22v9.33h-13.14v5.67h11.08v9.06h-11.08v14.1h-11.08v-38.16Z"/><path class="st2" d="M107.69,105.27c1.48-.64,5.14-1.64,10.12-1.64,8.8,0,13.3,4.13,13.3,10.76v16.53h-9.7l-.21-1.75c-.11-.95.05-1.59.05-1.59h-.11c-1.06,2.38-3.44,4.13-7.31,4.13-4.19,0-8.43-2.38-8.43-8.21,0-6.52,6.89-9.65,14.94-8.48v-.05c0-1.8-1.59-2.49-4.45-2.49-3.02,0-6.25,1.01-8.21,2.28v-9.49ZM120.09,119.79c-3.39-.53-4.77.79-4.77,2.23,0,1.11.74,1.7,1.75,1.7,1.75,0,3.02-1.27,3.02-3.92Z"/><path class="st2" d="M149.98,122.39c2.76,0,5.67-1.64,6.09-2.07v9.59c-.53.26-3.5,1.8-7.95,1.8-8.74,0-14.36-5.99-14.36-14.04s5.62-14.04,14.36-14.04c4.45,0,7.26,1.48,7.79,1.75v9.64c-1.11-1.01-3.82-2.07-5.94-2.07-3.07,0-5.35,1.7-5.35,4.72s2.12,4.72,5.35,4.72Z"/><path class="st2" d="M159.47,104.43h10.81v14.94c0,1.64.9,2.65,2.23,2.65,2.28,0,3.66-1.7,3.66-4.24v-13.35h10.81v26.5h-9.75l-.32-2.38c-.11-.74.05-1.22.21-1.64h-.11c-1.22,2.49-4.77,4.82-8.21,4.82-5.41,0-9.33-3.39-9.33-10.76v-16.53Z"/><path class="st2" d="M208.07,130.71c-1.01.48-3.39,1.01-6.46,1.01-5.09,0-9.54-2.44-9.54-9.17v-29.78h10.81v27.34c0,2.07,1.17,2.54,2.23,2.54,1.11,0,2.28-.42,2.97-.74v8.8Z"/><path class="st2" d="M207.7,104.43h3.18v-7.95h10.49v7.95h6.09v8.27h-6.09v7.68c0,2.01,1.54,2.54,2.92,2.54,1.64,0,3.13-.58,4.03-1.01v8.64c-1.22.53-3.87,1.17-7.47,1.17-5.35,0-10.12-2.7-10.12-9.96v-9.06h-3.02v-8.27Z"/><path class="st2" d="M230.6,132.99c.42.21,1.75.69,3.44.69,2.7,0,4.29-1.11,5.09-2.44l-10.7-26.82h11.71l2.49,8.85c.74,2.65,1.43,5.41,1.85,8.16h.11c.37-2.75,1.06-5.51,1.8-8.16l2.49-8.85h11.66l-10.12,27.29c-3.07,8.32-8.43,11.66-14.68,11.66-2.91,0-4.5-.42-5.14-.69v-9.7Z"/><path class="st0" d="M276.55,92.77h25.54v9.33h-14.47v5.09h12.4v8.74h-12.4v5.67h15.26v9.33h-26.34v-38.16Z"/><path class="st0" d="M321.76,104.43h12.24l-8.48,12.67,8.85,13.83h-11.71l-3.76-6.15-3.66,6.15h-11.82l8.58-12.77-8.48-13.73h11.98l3.02,6.57,3.23-6.57Z"/><path class="st0" d="M350.06,122.39c2.76,0,5.67-1.64,6.09-2.07v9.59c-.53.26-3.5,1.8-7.95,1.8-8.74,0-14.36-5.99-14.36-14.04s5.62-14.04,14.36-14.04c4.45,0,7.26,1.48,7.79,1.75v9.64c-1.11-1.01-3.82-2.07-5.94-2.07-3.07,0-5.35,1.7-5.35,4.72s2.12,4.72,5.35,4.72Z"/><path class="st0" d="M384.83,116.09c0,1.7-.21,3.29-.32,3.76h-15.1c.48,2.07,2.49,2.92,5.51,2.92,3.92,0,8.06-1.17,8.8-1.43v8.9c-1.27.53-4.82,1.48-9.86,1.48-9.86,0-15.63-5.99-15.63-14.04s6.04-14.04,13.94-14.04c8.53,0,12.67,5.83,12.67,12.45ZM372.05,111.85c-1.85,0-2.76,1.43-2.76,3.39h5.41c.11-1.96-.79-3.39-2.65-3.39Z"/><path class="st0" d="M404.07,130.71c-1.01.48-3.39,1.01-6.46,1.01-5.09,0-9.54-2.44-9.54-9.17v-29.78h10.81v27.34c0,2.07,1.17,2.54,2.23,2.54,1.11,0,2.28-.42,2.97-.74v8.8Z"/><path class="st0" d="M422.46,130.71c-1.01.48-3.39,1.01-6.46,1.01-5.09,0-9.54-2.44-9.54-9.17v-29.78h10.81v27.34c0,2.07,1.17,2.54,2.23,2.54,1.11,0,2.28-.42,2.97-.74v8.8Z"/><path class="st0" d="M450.33,116.09c0,1.7-.21,3.29-.32,3.76h-15.1c.48,2.07,2.49,2.92,5.51,2.92,3.92,0,8.06-1.17,8.8-1.43v8.9c-1.27.53-4.82,1.48-9.86,1.48-9.86,0-15.63-5.99-15.63-14.04s6.04-14.04,13.94-14.04c8.53,0,12.67,5.83,12.67,12.45ZM437.56,111.85c-1.85,0-2.76,1.43-2.76,3.39h5.41c.11-1.96-.79-3.39-2.65-3.39Z"/><path class="st0" d="M481.34,130.92h-10.81v-14.94c0-1.64-.9-2.65-2.23-2.65-2.28,0-3.66,1.7-3.66,4.24v13.35h-10.81v-26.5h9.75l.32,2.38c.11.74-.05,1.22-.21,1.64h.11c1.22-2.49,4.77-4.82,8.21-4.82,5.41,0,9.33,3.39,9.33,10.76v16.53Z"/><path class="st0" d="M500.74,122.39c2.76,0,5.67-1.64,6.09-2.07v9.59c-.53.26-3.5,1.8-7.95,1.8-8.74,0-14.36-5.99-14.36-14.04s5.62-14.04,14.36-14.04c4.45,0,7.26,1.48,7.79,1.75v9.64c-1.11-1.01-3.82-2.07-5.94-2.07-3.07,0-5.35,1.7-5.35,4.72s2.12,4.72,5.35,4.72Z"/><path class="st0" d="M535.5,116.09c0,1.7-.21,3.29-.32,3.76h-15.1c.48,2.07,2.49,2.92,5.51,2.92,3.92,0,8.06-1.17,8.8-1.43v8.9c-1.27.53-4.82,1.48-9.86,1.48-9.86,0-15.63-5.99-15.63-14.04s6.04-14.04,13.94-14.04c8.53,0,12.67,5.83,12.67,12.45ZM522.73,111.85c-1.85,0-2.76,1.43-2.76,3.39h5.41c.11-1.96-.79-3.39-2.65-3.39Z"/></g><path class="st0" d="M59.75,120.39s3.13,4.44,8.89,2.6c0,0,5.86-1.37,5.55-7.93,0,0-3.82,2.33-6.88,3.42-3.24,1.16-7.57,1.9-7.57,1.9Z"/><path class="st0" d="M72.74,90.8l.3,1.25-1.01.79c-.22.17-5.48,4.25-11.49,6.56-6.2,2.39-13.4,2.88-13.71,2.9l-1.3.09-.6-1.15c-2.61-4.98-6.32-6.54-9.92-8.06-.87-.37-1.78-.75-2.65-1.17-5.45-2.66-9.66-7.42-12.16-13.78-1.89-4.81-2.76-10.59-2.32-15.45.85-9.43,6.13-17,15.7-22.51,2.02-1.16,4.6-2.14,7.07-2.7,7.29-1.62,17.84-1.78,26.66,6.7,2.51,2.41,5.18,5.39,7.79,12.74-1.38.15-2.69.46-3.92.91-2.27-6.21-4.44-8.65-6.64-10.76-7.55-7.26-16.68-7.1-23.02-5.68-2.06.46-4.29,1.3-5.94,2.26-8.49,4.89-12.98,11.23-13.72,19.4-.67,7.43,2.04,20.3,12.25,25.27.77.38,1.59.72,2.46,1.09,3.59,1.51,8,3.37,11.24,8.7,2.23-.24,7.1-.91,11.29-2.53,4.01-1.54,7.75-4.03,9.47-5.26-.16-.91-.42-2.29-.47-3.16,1.29.79,2.74,1.42,4.31,1.86.08.55.19,1.12.33,1.69Z"/><path class="st1" d="M73.89,97.26c-1.17,3.48-8.82,6.67-12.25,7.9-1.75.63-10.46,3.63-13.64,1.75-.49-.29-1.02-1.21-.31-2.3.95-1.44,4.8-.25,12.94-3.36h.01c8.18-2.99,10.31-6.42,11.98-5.95,1.25.35,1.45,1.4,1.27,1.95Z"/><path class="st1" d="M75.1,103.45c-.91,3.41-9.44,6.58-11.02,7.19h-.01c-1.61.57-10.14,3.72-13.04,1.73-.43-.29-.93-1.07-.29-2.03.86-1.27,4.61-.67,11.96-3.41h0s.01,0,.01,0h0c7.36-2.72,9.81-5.63,11.3-5.22,1.11.31,1.24,1.24,1.1,1.73Z"/><path class="st1" d="M76.43,109.43c-.74,3.34-8.53,6.24-9.97,6.8h-.01c-1.47.52-9.26,3.39-12,1.34-.4-.29-.89-1.08-.33-2.02.76-1.24,4.24-.53,10.95-3.03h0s.01,0,.01,0h0c6.72-2.49,8.9-5.29,10.29-4.85,1.04.34,1.18,1.26,1.07,1.75Z"/></svg>
+      <svg class="logo-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556 173"><defs><style>.dm{fill:#fff}</style></defs><g><path class="dm" d="M79.38,38.11h-3.34l-.67,1.52h-3.31l5.58-11.68h.15l5.58,11.68h-3.31l-.69-1.52ZM76.92,35.94h1.58c-.27-.67-.69-1.73-.78-2.15h-.03c-.09.42-.5,1.47-.78,2.15Z"/><path class="dm" d="M89.19,34.32v5.31h-3.03v-11.68h.08l5.47,4.74,5.46-4.74h.09v11.68h-3.05v-5.31l-2.5,2.13-2.52-2.13Z"/><path class="dm" d="M101.11,28.11h7.35v2.82h-4.16v1.54h3.57v2.64h-3.57v1.71h4.39v2.82h-7.58v-11.52Z"/><path class="dm" d="M117.63,39.63l-1.62-3.59h-.9v3.59h-3.11v-11.52h4.13c2.7,0,4.6,1.33,4.6,4.05,0,1.63-.73,2.74-1.94,3.35l2.13,4.13h-3.31ZM115.11,30.93v2.46h1.19c.64,0,1.22-.29,1.22-1.23s-.58-1.23-1.22-1.23h-1.19Z"/><path class="dm" d="M127.36,39.63h-3.19v-11.52h3.19v11.52Z"/><path class="dm" d="M136.54,27.87c1.4,0,2.36.34,3.12.75v3.04c-.59-.32-1.52-.74-2.8-.74-1.95,0-2.97,1.42-2.97,2.95s.99,2.95,2.8,2.95c1.39,0,2.41-.4,3.05-.74v3.07c-.76.42-2.03.72-3.35.72-3.29,0-5.7-2.66-5.7-6s2.41-6,5.85-6Z"/><path class="dm" d="M149.36,38.11h-3.34l-.67,1.52h-3.31l5.58-11.68h.15l5.58,11.68h-3.31l-.69-1.52ZM146.91,35.94h1.59c-.27-.67-.69-1.73-.78-2.15h-.03c-.09.42-.5,1.47-.78,2.15Z"/><path class="dm" d="M159.24,34.46v5.17h-3.11v-11.68h.15l6.28,5.33v-5.17h3.12v11.69h-.14l-6.31-5.33Z"/><path class="dm" d="M174.07,28.11h3.19v6.8c0,1.22.56,1.9,1.74,1.9s1.74-.69,1.74-1.9v-6.8h3.2v7.17c0,2.74-1.81,4.59-4.94,4.59s-4.92-1.86-4.92-4.59v-7.17Z"/><path class="dm" d="M190.84,34.46v5.17h-3.11v-11.68h.15l6.28,5.33v-5.17h3.12v11.69h-.14l-6.31-5.33Z"/><path class="dm" d="M204.35,39.63h-3.19v-11.52h3.19v11.52Z"/><path class="dm" d="M215.09,28.11h3.51l-5.73,11.69h-.15l-5.75-11.69h3.52l1.36,3.06c.38.85.78,1.79.93,2.38h.03c.15-.59.55-1.54.93-2.38l1.36-3.06Z"/><path class="dm" d="M221.22,28.11h7.35v2.82h-4.16v1.54h3.57v2.64h-3.57v1.71h4.39v2.82h-7.58v-11.52Z"/><path class="dm" d="M237.73,39.63l-1.62-3.59h-.9v3.59h-3.11v-11.52h4.13c2.7,0,4.6,1.33,4.6,4.05,0,1.63-.73,2.74-1.94,3.35l2.13,4.13h-3.31ZM235.22,30.93v2.46h1.19c.64,0,1.22-.29,1.22-1.23s-.58-1.23-1.22-1.23h-1.19Z"/><path class="dm" d="M251.96,36.37c0,2.19-1.55,3.51-4.42,3.51-1.23,0-2.5-.24-3.35-.62v-3.2c1.02.59,2.24.91,3.19.91s1.48-.18,1.48-.59c0-.48-.72-.7-1.89-1.18-1.77-.72-3.02-1.49-3.02-3.7s1.69-3.62,4.3-3.62c1.1,0,2.23.21,2.99.54v3.07c-.67-.46-1.69-.74-2.71-.74-.9,0-1.45.27-1.45.74,0,.42.67.7,1.78,1.18,1.77.77,3.11,1.55,3.11,3.7Z"/><path class="dm" d="M258.38,39.63h-3.19v-11.52h3.19v11.52Z"/><path class="dm" d="M270.28,28.11v2.82h-2.8v8.71h-3.2v-8.71h-2.8v-2.82h8.81Z"/><path class="dm" d="M276.3,39.63v-4.35l-4.01-7.17h3.63l1.98,3.99,1.98-3.99h3.63l-4.01,7.17v4.35h-3.2Z"/></g><g><path class="dm" d="M51.55,46.55c4.88,0,8.21,1.11,10.86,2.49v10.07c-2.07-1.06-5.3-2.44-9.75-2.44-6.78,0-10.33,4.72-10.33,9.75s3.45,9.75,9.75,9.75c4.82,0,8.37-1.32,10.6-2.44v10.17c-2.65,1.38-7.05,2.38-11.66,2.38-11.45,0-19.82-8.8-19.82-19.87s8.37-19.87,20.35-19.87Z"/><path class="dm" d="M91.67,70.67c0,1.7-.21,3.29-.32,3.76h-15.1c.48,2.07,2.49,2.92,5.51,2.92,3.92,0,8.05-1.17,8.8-1.43v8.9c-1.27.53-4.82,1.48-9.86,1.48-9.86,0-15.63-5.99-15.63-14.04s6.04-14.04,13.94-14.04c8.53,0,12.67,5.83,12.67,12.45ZM78.89,66.43c-1.85,0-2.76,1.43-2.76,3.39h5.41c.11-1.96-.79-3.39-2.65-3.39Z"/><path class="dm" d="M122.67,85.5h-10.81v-14.94c0-1.64-.9-2.65-2.23-2.65-2.28,0-3.66,1.7-3.66,4.24v13.35h-10.81v-26.5h9.75l.32,2.38c.11.74-.05,1.22-.21,1.64h.11c1.22-2.49,4.77-4.82,8.21-4.82,5.41,0,9.33,3.39,9.33,10.76v16.53Z"/><path class="dm" d="M125.22,59.01h3.18v-7.95h10.49v7.95h6.09v8.27h-6.09v7.68c0,2.01,1.54,2.54,2.92,2.54,1.64,0,3.13-.58,4.03-1.01v8.64c-1.22.53-3.87,1.17-7.47,1.17-5.35,0-10.12-2.7-10.12-9.96v-9.06h-3.02v-8.27Z"/><path class="dm" d="M174.08,70.67c0,1.7-.21,3.29-.32,3.76h-15.1c.48,2.07,2.49,2.92,5.51,2.92,3.92,0,8.05-1.17,8.8-1.43v8.9c-1.27.53-4.82,1.48-9.86,1.48-9.86,0-15.63-5.99-15.63-14.04s6.04-14.04,13.94-14.04c8.53,0,12.67,5.83,12.67,12.45ZM161.31,66.43c-1.85,0-2.76,1.43-2.76,3.39h5.41c.11-1.96-.79-3.39-2.65-3.39Z"/><path class="dm" d="M177.58,59.01h9.75l.42,3.02c1.59-1.96,4.45-3.82,7.47-3.82.9,0,1.75.11,1.75.11v10.55s-.79-.42-2.07-.42c-2.97,0-6.52,1.54-6.52,6.04v11.02h-10.81v-26.5Z"/><path class="dm" d="M211.29,59.01h3.44v-1.8c0-6.52,4.08-10.65,12.24-10.65,1.8,0,3.29.21,3.82.32v9.01c-.48-.16-1.38-.37-2.7-.37-2.12,0-3.5,1.01-3.5,3.02v.48h5.41v8.27h-4.88v18.23h-10.81v-18.23h-3.02v-8.27Z"/><path class="dm" d="M231.59,72.26c0-8.06,6.09-14.04,14.57-14.04s14.57,5.99,14.57,14.04-6.09,14.04-14.57,14.04-14.57-5.99-14.57-14.04ZM241.66,72.26c0,3.18,2.07,5.14,4.5,5.14s4.5-1.96,4.5-5.14-2.07-5.14-4.5-5.14-4.5,1.96-4.5,5.14Z"/><path class="dm" d="M264.18,59.01h9.75l.42,3.02c1.59-1.96,4.45-3.82,7.47-3.82.9,0,1.75.11,1.75.11v10.55s-.79-.42-2.07-.42c-2.97,0-6.52,1.54-6.52,6.04v11.02h-10.81v-26.5Z"/></g><g><path class="dm" d="M83.02,91.33h24.22v9.33h-13.14v5.67h11.08v9.06h-11.08v14.1h-11.08v-38.16Z"/><path class="dm" d="M109.52,103.83c1.48-.64,5.14-1.64,10.12-1.64,8.8,0,13.3,4.13,13.3,10.76v16.53h-9.7l-.21-1.75c-.11-.95.05-1.59.05-1.59h-.11c-1.06,2.38-3.44,4.13-7.31,4.13-4.19,0-8.43-2.38-8.43-8.21,0-6.52,6.89-9.65,14.94-8.48v-.05c0-1.8-1.59-2.49-4.45-2.49-3.02,0-6.25,1.01-8.21,2.28v-9.49ZM121.92,118.35c-3.39-.53-4.77.79-4.77,2.23,0,1.11.74,1.7,1.75,1.7,1.75,0,3.02-1.27,3.02-3.92Z"/><path class="dm" d="M151.81,120.95c2.75,0,5.67-1.64,6.09-2.07v9.59c-.53.26-3.5,1.8-7.95,1.8-8.74,0-14.36-5.99-14.36-14.04s5.62-14.04,14.36-14.04c4.45,0,7.26,1.48,7.79,1.75v9.64c-1.11-1.01-3.82-2.07-5.93-2.07-3.07,0-5.35,1.7-5.35,4.72s2.12,4.72,5.35,4.72Z"/><path class="dm" d="M161.3,102.99h10.81v14.94c0,1.64.9,2.65,2.23,2.65,2.28,0,3.66-1.7,3.66-4.24v-13.35h10.81v26.5h-9.75l-.32-2.38c-.11-.74.05-1.22.21-1.64h-.11c-1.22,2.49-4.77,4.82-8.21,4.82-5.41,0-9.33-3.39-9.33-10.76v-16.53Z"/><path class="dm" d="M209.9,129.27c-1.01.48-3.39,1.01-6.46,1.01-5.09,0-9.54-2.44-9.54-9.17v-29.78h10.81v27.34c0,2.07,1.17,2.54,2.23,2.54s2.28-.42,2.97-.74v8.8Z"/><path class="dm" d="M209.53,102.99h3.18v-7.95h10.49v7.95h6.09v8.27h-6.09v7.68c0,2.01,1.54,2.54,2.92,2.54,1.64,0,3.13-.58,4.03-1.01v8.64c-1.22.53-3.87,1.17-7.47,1.17-5.35,0-10.12-2.7-10.12-9.96v-9.06h-3.02v-8.27Z"/><path class="dm" d="M232.43,131.55c.42.21,1.75.69,3.44.69,2.7,0,4.29-1.11,5.09-2.44l-10.7-26.82h11.71l2.49,8.85c.74,2.65,1.43,5.41,1.85,8.16h.11c.37-2.75,1.06-5.51,1.8-8.16l2.49-8.85h11.66l-10.12,27.29c-3.07,8.32-8.43,11.66-14.68,11.66-2.91,0-4.5-.42-5.14-.69v-9.7Z"/><path class="dm" d="M278.38,91.33h25.54v9.33h-14.47v5.09h12.4v8.74h-12.4v5.67h15.26v9.33h-26.34v-38.16Z"/><path class="dm" d="M323.58,102.99h12.24l-8.48,12.67,8.85,13.83h-11.71l-3.76-6.15-3.66,6.15h-11.82l8.58-12.77-8.48-13.73h11.98l3.02,6.57,3.23-6.57Z"/><path class="dm" d="M351.89,120.95c2.75,0,5.67-1.64,6.09-2.07v9.59c-.53.26-3.5,1.8-7.95,1.8-8.74,0-14.36-5.99-14.36-14.04s5.62-14.04,14.36-14.04c4.45,0,7.26,1.48,7.79,1.75v9.64c-1.11-1.01-3.82-2.07-5.93-2.07-3.07,0-5.35,1.7-5.35,4.72s2.12,4.72,5.35,4.72Z"/><path class="dm" d="M386.65,114.64c0,1.7-.21,3.29-.32,3.76h-15.1c.48,2.07,2.49,2.92,5.51,2.92,3.92,0,8.06-1.17,8.8-1.43v8.9c-1.27.53-4.82,1.48-9.86,1.48-9.86,0-15.63-5.99-15.63-14.04s6.04-14.04,13.94-14.04c8.53,0,12.67,5.83,12.67,12.45ZM373.88,110.4c-1.85,0-2.76,1.43-2.76,3.39h5.41c.11-1.96-.79-3.39-2.65-3.39Z"/><path class="dm" d="M405.89,129.27c-1.01.48-3.39,1.01-6.46,1.01-5.09,0-9.54-2.44-9.54-9.17v-29.78h10.81v27.34c0,2.07,1.17,2.54,2.23,2.54s2.28-.42,2.97-.74v8.8Z"/><path class="dm" d="M424.28,129.27c-1.01.48-3.39,1.01-6.46,1.01-5.09,0-9.54-2.44-9.54-9.17v-29.78h10.81v27.34c0,2.07,1.17,2.54,2.23,2.54,1.11,0,2.28-.42,2.97-.74v8.8Z"/><path class="dm" d="M452.16,114.64c0,1.7-.21,3.29-.32,3.76h-15.1c.48,2.07,2.49,2.92,5.51,2.92,3.92,0,8.06-1.17,8.8-1.43v8.9c-1.27.53-4.82,1.48-9.86,1.48-9.86,0-15.63-5.99-15.63-14.04s6.04-14.04,13.94-14.04c8.53,0,12.67,5.83,12.67,12.45ZM439.39,110.4c-1.85,0-2.76,1.43-2.76,3.39h5.41c.11-1.96-.79-3.39-2.65-3.39Z"/><path class="dm" d="M483.17,129.48h-10.81v-14.94c0-1.64-.9-2.65-2.23-2.65-2.28,0-3.66,1.7-3.66,4.24v13.35h-10.81v-26.5h9.75l.32,2.38c.11.74-.05,1.22-.21,1.64h.11c1.22-2.49,4.77-4.82,8.21-4.82,5.41,0,9.33,3.39,9.33,10.76v16.53Z"/><path class="dm" d="M502.56,120.95c2.76,0,5.67-1.64,6.09-2.07v9.59c-.53.26-3.5,1.8-7.95,1.8-8.74,0-14.36-5.99-14.36-14.04s5.62-14.04,14.36-14.04c4.45,0,7.26,1.48,7.79,1.75v9.64c-1.11-1.01-3.82-2.07-5.94-2.07-3.07,0-5.35,1.7-5.35,4.72s2.12,4.72,5.35,4.72Z"/><path class="dm" d="M537.33,114.64c0,1.7-.21,3.29-.32,3.76h-15.1c.48,2.07,2.49,2.92,5.51,2.92,3.92,0,8.06-1.17,8.8-1.43v8.9c-1.27.53-4.82,1.48-9.86,1.48-9.86,0-15.63-5.99-15.63-14.04s6.04-14.04,13.94-14.04c8.53,0,12.67,5.83,12.67,12.45ZM524.56,110.4c-1.85,0-2.76,1.43-2.76,3.39h5.41c.11-1.96-.79-3.39-2.65-3.39Z"/></g><path class="dm" d="M61.58,118.94s3.13,4.44,8.89,2.6c0,0,5.86-1.37,5.55-7.93,0,0-3.82,2.33-6.88,3.42-3.24,1.16-7.57,1.9-7.57,1.9Z"/><path class="dm" d="M74.57,89.36l.3,1.25-1.01.79c-.22.17-5.48,4.25-11.49,6.56-6.2,2.39-13.4,2.88-13.71,2.9l-1.3.09-.6-1.15c-2.61-4.98-6.32-6.54-9.92-8.06-.87-.37-1.78-.75-2.65-1.17-5.45-2.66-9.66-7.42-12.16-13.78-1.89-4.81-2.76-10.59-2.32-15.45.85-9.43,6.13-17,15.7-22.51,2.02-1.16,4.6-2.14,7.07-2.7,7.29-1.62,17.84-1.78,26.66,6.7,2.51,2.41,5.18,5.39,7.79,12.74-1.38.15-2.69.46-3.92.91-2.27-6.21-4.44-8.65-6.64-10.76-7.55-7.26-16.68-7.1-23.02-5.68-2.06.46-4.29,1.3-5.94,2.26-8.49,4.89-12.98,11.23-13.72,19.4-.67,7.43,2.04,20.3,12.25,25.27.77.38,1.59.72,2.46,1.09,3.59,1.51,8,3.37,11.24,8.7,2.23-.24,7.1-.91,11.29-2.53,4.01-1.54,7.75-4.03,9.47-5.26-.16-.91-.42-2.29-.47-3.16,1.29.79,2.74,1.42,4.31,1.86.08.55.19,1.12.33,1.69Z"/><path class="dm" d="M75.72,95.82c-1.17,3.48-8.82,6.67-12.25,7.9-1.75.63-10.46,3.63-13.64,1.75-.49-.29-1.02-1.21-.31-2.3.95-1.44,4.8-.25,12.94-3.36h.01c8.18-2.99,10.31-6.42,11.98-5.95,1.25.35,1.45,1.4,1.27,1.95Z"/><path class="dm" d="M76.93,102.01c-.91,3.41-9.44,6.58-11.02,7.19h-.01c-1.61.57-10.14,3.72-13.04,1.73-.43-.29-.93-1.07-.29-2.03.86-1.27,4.61-.67,11.96-3.41h0s.01,0,.01,0h0c7.36-2.72,9.81-5.63,11.3-5.22,1.11.31,1.24,1.24,1.1,1.73Z"/><path class="dm" d="M78.26,107.99c-.74,3.34-8.53,6.24-9.97,6.8h-.01c-1.47.52-9.26,3.39-12,1.34-.4-.29-.89-1.08-.33-2.02.76-1.24,4.24-.53,10.95-3.03h0s.01,0,.01,0h0c6.72-2.49,8.9-5.29,10.29-4.85,1.04.34,1.18,1.26,1.07,1.75Z"/></svg>
+    </a>
+    <div class="header-divider"></div>
+    <div>
+      <div class="header-title">Assessment Design Tool</div>
+      <div class="header-sub">Center for Faculty Excellence · American University</div>
+    </div>
+  </div>
+  <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">
+    <span id="themeIcon">🌙</span>
+    <span id="themeLabel">Dark Mode</span>
+  </button>
+</header>
+
+<!-- ══ MAIN ════════════════════════════════════════════════════ -->
+<main>
+  <div class="tool-intro">
+    <h1>Find Your Assessment</h1>
+    <p>Enter a learning outcome, choose your course context, and select the role you want AI to play in this assignment. You will receive tailored assessment ideas, questions to push your design thinking further, and a ready-made prompt to take into any free AI tool if you want to go deeper.</p>
+  </div>
+
+  <!-- Tool Body: Form + Sidebar -->
+  <div class="tool-body">
+
+    <!-- ── FORM PANEL ── -->
+    <div class="form-panel">
+
+      <!-- School + Program -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>AU School</label>
+          <select id="schoolSelect">
+            <option value="">Select a school</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Program / Major</label>
+          <select id="programSelect">
+            <option value="">Select a program</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Learning outcome -->
+      <div class="form-group">
+        <span class="section-eyebrow">Your Learning Outcome</span>
+        <textarea id="outcomeText" rows="4"
+          placeholder="By the end of this course, students will be able to…"></textarea>
+      </div>
+
+      <!-- Bloom + Course level -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Bloom's Level</label>
+          <select id="bloomLevel">
+            <option value="remember">Remember</option>
+            <option value="understand">Understand</option>
+            <option value="apply" selected>Apply</option>
+            <option value="analyze">Analyze</option>
+            <option value="evaluate">Evaluate</option>
+            <option value="create">Create</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Course Level</label>
+          <select id="courseLevel">
+            <option value="intro-ug">Lower-division undergrad</option>
+            <option value="upper-ug" selected>Upper-division undergrad</option>
+            <option value="masters">Master's level</option>
+            <option value="phd">Doctoral</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Modality -->
+      <div class="form-group">
+        <label>Course Modality</label>
+        <select id="modality">
+          <option value="in-person" selected>In-person</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="online-sync">Online synchronous</option>
+          <option value="online-async">Online asynchronous</option>
+        </select>
+      </div>
+
+      <hr class="form-divider">
+
+      <!-- Four Roles selector -->
+      <span class="section-eyebrow">What role do you want AI to play in this assessment?</span>
+      <div class="roles-grid">
+        <label class="role-card" id="rc1">
+          <input type="radio" name="aiRole" value="forbidden" id="roleForbidden">
+          <div class="role-num">Role 01</div>
+          <div class="role-name">Forbidden Tool</div>
+          <div class="role-tag">AI use is not permitted — assessment design should make this meaningful</div>
+        </label>
+        <label class="role-card selected" id="rc2">
+          <input type="radio" name="aiRole" value="transparent" id="roleTransparent" checked>
+          <div class="role-num">Role 02</div>
+          <div class="role-name">Transparent Partner</div>
+          <div class="role-tag">AI is allowed with documentation and citation</div>
+        </label>
+        <label class="role-card" id="rc3">
+          <input type="radio" name="aiRole" value="collaborator" id="roleCollaborator">
+          <div class="role-num">Role 03</div>
+          <div class="role-name">Required Collaborator</div>
+          <div class="role-tag">AI use is mandated as part of the task workflow</div>
+        </label>
+        <label class="role-card" id="rc4">
+          <input type="radio" name="aiRole" value="critique" id="roleCritique">
+          <div class="role-num">Role 04</div>
+          <div class="role-name">Subject of Critique</div>
+          <div class="role-tag">Students evaluate, challenge, or improve AI-generated output</div>
+        </label>
+      </div>
+
+      <button class="generate-btn" id="generateBtn">Generate Assessment Ideas →</button>
+    </div>
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <div class="sidebar-heading">The Four Roles of AI in Student Learning</div>
+
+      <div class="sidebar-role">
+        <div class="sidebar-role-num">Role 01</div>
+        <div class="sidebar-role-name">AI as Forbidden Tool</div>
+        <div class="sidebar-role-desc">AI use is not permitted in this assessment. Choosing this role intentionally means designing the assessment so that the prohibition is meaningful — not just stated in the prompt. The most effective AI-resistant assessments are live, oral, or observation-based: oral exams, in-class presentations, case simulations, and practicals all require students to demonstrate understanding in real time, making AI assistance irrelevant or impossible to rely on.</div>
+      </div>
+
+      <div class="sidebar-role">
+        <div class="sidebar-role-num">Role 02</div>
+        <div class="sidebar-role-name">AI as Transparent Partner</div>
+        <div class="sidebar-role-desc">Students can use AI but must document how they used it, cite it, and show their thinking process. This mirrors emerging professional norms and gives you visibility into how AI is functioning as a tool in student work.</div>
+      </div>
+
+      <div class="sidebar-role">
+        <div class="sidebar-role-num">Role 03</div>
+        <div class="sidebar-role-name">AI as Required Collaborator</div>
+        <div class="sidebar-role-desc">AI use is built into the assignment. Students must work with AI as they would a collaborator — using its output, evaluating it, and making explicit decisions about what to keep, revise, or discard. Prepares students for real-world professional workflows.</div>
+      </div>
+
+      <div class="sidebar-role">
+        <div class="sidebar-role-num">Role 04</div>
+        <div class="sidebar-role-name">AI as Subject of Critique</div>
+        <div class="sidebar-role-desc">Students evaluate, improve, challenge, or fact-check what AI produces. This is the highest-order engagement with AI — developing disciplinary judgment and the expertise to identify what AI gets wrong, oversimplifies, or cannot do.</div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-note">The Four Roles framework was developed through CFE faculty workshops on AI-integrated course design. This tool is one resource among many — if you want to go deeper, book a 1:1 with the CFE below.</div>
+    </aside>
+  </div>
+
+  <!-- ══ OUTPUT SECTION ══════════════════════════════════════════ -->
+  <div class="output-section" id="outputSection">
+
+    <!-- Print-only header -->
+    <div class="print-header" id="printHeader">
+      <div class="print-header-title">Assessment Design Tool — Center for Faculty Excellence, American University</div>
+      <div class="print-header-meta" id="printMeta"></div>
+    </div>
+
+    <div class="output-topbar">
+      <div>
+        <div class="output-title">Assessment Ideas</div>
+        <div class="output-context" id="outputContext"></div>
+      </div>
+      <button class="btn btn-outline" onclick="downloadPDF()">⬇ Download PDF</button>
+    </div>
+
+    <!-- Learning outcome display -->
+    <div class="lo-display" id="loDisplay">
+      <div class="lo-label">Learning Outcome</div>
+      <div class="lo-text" id="loText"></div>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards-grid" id="cardsGrid"></div>
+
+    <!-- Spark questions -->
+    <div class="spark-section">
+      <h3>Want to Think Beyond These Suggestions?</h3>
+      <p class="spark-intro">Use these questions to push your design thinking further — especially if none of the suggestions above feel quite right for your course, your students, or your discipline.</p>
+      <ul class="spark-list" id="sparkList"></ul>
+    </div>
+
+    <!-- Prompt generator -->
+    <div class="prompt-section">
+      <h3>Push Further with AI</h3>
+      <p class="prompt-intro">Copy this prompt into any free AI tool — Claude.ai, ChatGPT, Gemini — to generate additional, more personalized assessment ideas based on your specific course context. No account required for free-tier use.</p>
+      <div class="prompt-box" id="promptBox"></div>
+      <button class="btn btn-primary" onclick="copyPrompt(this)">Copy Prompt</button>
+    </div>
+
+    <!-- Next steps -->
+    <div class="next-steps">
+      <h3>Next Steps</h3>
+      <p>Ready to go deeper? Bring your assessment ideas to a 1:1 consultation with the Center for Faculty Excellence. We can help you refine your design, build a rubric, align assessments across your course, and think through how to communicate expectations to students.</p>
+      <div class="next-steps-btns">
+        <a href="https://american.co1.qualtrics.com/jfe/form/SV_8eQarRlDco6LYlo" class="btn btn-primary" target="_blank">Book a CFE Consultation</a>
+        <span class="cfe-email">or email us at <strong>cfe@american.edu</strong></span>
+      </div>
+    </div>
+
+    <div class="download-bar">
+      <button class="btn btn-outline" onclick="downloadPDF()">⬇ Download These Results as PDF</button>
+    </div>
+  </div>
+</main>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   DATA
+════════════════════════════════════════════════════════════════ */
+const AU_SCHOOLS = [
+  "College of Arts & Sciences (CAS)",
+  "Kogod School of Business (KSB)",
+  "School of Communication (SOC)",
+  "School of Education (SOE)",
+  "School of International Service (SIS)",
+  "School of Public Affairs (SPA)",
+  "Washington College of Law (WCL)"
+];
+
+const AU_PROGRAMS = {
+  "College of Arts & Sciences (CAS)": ["American Studies BA","Anthropology BA","Biology BS","Chemistry BS","Computer Science BS","Data Science BS","Environmental Science BS","History BA","International Studies BA","Literature BA","Mathematics BS","Neuroscience BS","Philosophy BA","Physics BS","Psychology BA","Sociology BA","Studio Art BA","Women's, Gender & Sexuality Studies BA"],
+  "Kogod School of Business (KSB)": ["Accounting BS","Business Administration BS","Finance BS","Information Technology BS","Management BS","Marketing BS","Business Analytics MS","Business and Entertainment BA","Real Estate MS","Taxation MS"],
+  "School of Communication (SOC)": ["Communication Studies BA","Film & Media Arts BA","Game Design BA","Journalism BA","Public Communication BA","Public Relations & Strategic Communication BA","Strategic Communication MA"],
+  "School of Education (SOE)": ["Early Childhood Education BS","Education Policy & Leadership MA","Elementary Education BA","Secondary Education BA","Special Education BA","Teaching: Elementary Education MAT","Teaching: Secondary Education MAT"],
+  "School of International Service (SIS)": ["Global Environmental Policy MS","International Peace and Conflict Resolution MA","International Relations MA","International Studies BA","U.S. Foreign Policy and National Security MS"],
+  "School of Public Affairs (SPA)": ["Communications, Legal Institutions, Economics & Government BA","Justice, Law & Criminology BA","Political Science BA","Public Administration MPA","Public Policy BA","Public Policy MPP"],
+  "Washington College of Law (WCL)": ["Juris Doctor (JD)","Law & Government LLM","LLM International Legal Studies","SJD"]
+};
+
+const BLOOM_TO_TYPES = {
+  remember:   ["quiz","open_exam","participation"],
+  understand: ["quiz","essay","discussion","participation","reflection"],
+  apply:      ["project_individual","case_simulation","lab_practical","reflection","presentation"],
+  analyze:    ["case_simulation","essay","project_individual","presentation","annotated_bibliography","reflection"],
+  evaluate:   ["project_individual","project_group","oral_exam","presentation","peer_review","policy_brief","reflection"],
+  create:     ["project_individual","project_group","portfolio","case_simulation","presentation","creative_artifact","reflection"]
+};
+
+const AI_RISK_BASE = {
+  essay:                { level:"high",   isTakeHome:true,  personalized:false, hasProcess:false, hasInClass:false },
+  quiz:                 { level:"medium", isTakeHome:false, personalized:false, hasProcess:false, hasInClass:true  },
+  open_exam:            { level:"medium", isTakeHome:false, personalized:false, hasProcess:false, hasInClass:true  },
+  discussion:           { level:"low",    isTakeHome:false, personalized:true,  hasProcess:false, hasInClass:true  },
+  participation:        { level:"low",    isTakeHome:false, personalized:true,  hasProcess:false, hasInClass:true  },
+  project_individual:   { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  project_group:        { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  presentation:         { level:"low",    isTakeHome:false, personalized:true,  hasProcess:true,  hasInClass:true  },
+  oral_exam:            { level:"low",    isTakeHome:false, personalized:true,  hasProcess:false, hasInClass:true  },
+  portfolio:            { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  lab_practical:        { level:"low",    isTakeHome:false, personalized:true,  hasProcess:true,  hasInClass:true  },
+  case_simulation:      { level:"low",    isTakeHome:false, personalized:true,  hasProcess:true,  hasInClass:true  },
+  peer_review:          { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  reflection:           { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  annotated_bibliography:{ level:"high",  isTakeHome:true,  personalized:false, hasProcess:false, hasInClass:false },
+  policy_brief:         { level:"high",   isTakeHome:true,  personalized:true,  hasProcess:false, hasInClass:false },
+  creative_artifact:    { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false }
+};
+
+const TYPE_LABELS = {
+  essay:"Essay",quiz:"Quiz",open_exam:"In-Class Exam",discussion:"Discussion",
+  participation:"Participation",project_individual:"Individual Project",
+  project_group:"Group Project",presentation:"Presentation",oral_exam:"Oral Exam",
+  portfolio:"Portfolio",lab_practical:"Lab / Practical Task",case_simulation:"Case Simulation",
+  peer_review:"Peer Review",reflection:"Reflection",annotated_bibliography:"Annotated Bibliography",
+  policy_brief:"Policy Brief",creative_artifact:"Creative Artifact"
+};
+
+/* ════════════════════════════════════════════════════════════════
+   OUTCOME ANALYSIS (Option 3)
+════════════════════════════════════════════════════════════════ */
+function analyzeOutcome(text) {
+  const t = text.toLowerCase();
+
+  const verbMap = {
+    create:["create","design","develop","build","produce","construct","compose","generate","synthesize","formulate","plan","devise","write","draft","assemble","craft"],
+    evaluate:["evaluate","assess","judge","critique","justify","argue","defend","appraise","recommend","prioritize","review","weigh","adjudicate"],
+    analyze:["analyze","analyse","examine","compare","contrast","differentiate","distinguish","investigate","deconstruct","break down","map","trace","dissect","interrogate"],
+    apply:["apply","use","implement","demonstrate","execute","solve","calculate","operate","practice","adapt","employ","conduct","perform","utilize"],
+    understand:["explain","describe","summarize","interpret","classify","paraphrase","predict","discuss","translate","illustrate","categorize","infer"],
+    remember:["define","list","identify","recall","name","recognize","reproduce","state","label","match","select"]
+  };
+
+  let detectedVerb = null, detectedBloom = null;
+  outer: for (const [level, verbs] of Object.entries(verbMap)) {
+    for (const v of verbs) {
+      if (t.includes(v)) { detectedVerb = v; detectedBloom = level; break outer; }
+    }
+  }
+
+  const domainMap = {
+    stem:["data","experiment","hypothesis","quantitative","statistical","algorithm","computational","empirical","scientific","biological","chemical","mathematical","genomic","ecological"],
+    business:["market","strategy","financial","business","stakeholder","organizational","management","revenue","brand","consumer","competitive","entrepreneuri","accounting","investment","supply chain"],
+    socialScience:["policy","society","community","communities","political","economic","behavioral","cultural","social","governance","public","institution","inequality","civic","global","international","demographic","national issue","public issue"],
+    communication:["message","audience","narrative","media","communication","campaign","persuad","rhetoric","publish","broadcast","journalism","storytell","public relations","content","digital media"],
+    artsHumanities:["literary","historical","artistic","aesthetic","text","cultural","philosophy","ethical","moral","interpretation","critical theory","visual","performance","creative writing","archival","humanistic"],
+    law:["legal","regulatory","constitutional","legislative","judicial","compliance","statute","rights","liability","contract","precedent","jurisdiction","tort","criminal","civil"],
+    education:["pedagogy","learning","curriculum","instruction","teaching","classroom","student","lesson","instructional","assessment","educational","K-12"]
+  };
+
+  const domains = [];
+  for (const [d, kws] of Object.entries(domainMap)) {
+    for (const kw of kws) { if (t.includes(kw)) { domains.push(d); break; } }
+  }
+
+  const subjectMap = {
+    realWorld:["real-world","real world","authentic","professional","industry","workplace","practice","applied"],
+    caseStudy:["case","scenario","situation"],
+    theoretical:["theory","framework","concept","principle","model","lens","paradigm"],
+    quantitative:["data","statistics","quantitative","measure","metric","evidence","dataset"],
+    creative:["creative","original","innovative","novel","new","imaginative"],
+    sourcesBased:["primary source","secondary source","primary and secondary","sources","archival","evidence-based","literature"],
+    policFocused:["policy","legislation","regulation","governance","national issue","public issue","law","statute"],
+    communityFocused:["community","communities","population","group","diverse","marginalized","underserved","equity","inequality"],
+    presentationSignal:["communicate","present","articulate","convey","speech","oral","audience","public"],
+    debateSignal:["argue","debate","defend","justify","critique","persuade","position","stance"]
+  };
+
+  const subjects = [];
+  for (const [s, kws] of Object.entries(subjectMap)) {
+    for (const kw of kws) { if (t.includes(kw)) { subjects.push(s); break; } }
+  }
+
+  return { detectedVerb, detectedBloom, primaryDomain: domains[0]||null, allDomains: domains, subjects };
+}
+
+/* ════════════════════════════════════════════════════════════════
+   TYPE SELECTION — deterministic scoring, Forbidden Tool aware
+════════════════════════════════════════════════════════════════ */
+// All types that are inherently live/in-class (appropriate for Forbidden Tool)
+const LIVE_TYPES = new Set(["oral_exam","presentation","lab_practical","case_simulation","open_exam","discussion","participation","quiz"]);
+
+function pickTypes(bloom, aiRole, analysis, modality) {
+  // ── FORBIDDEN TOOL: only surface live/in-class assessments ──
+  if (aiRole === "forbidden") {
+    return pickForbiddenTypes(bloom, analysis, modality);
+  }
+
+  // ── ALL OTHER ROLES: scored ranking ──
+  const ALL_TYPES = Object.keys(AI_RISK_BASE);
+  const scores = {};
+
+  // Base score from Bloom's alignment
+  const bloomCandidates = BLOOM_TO_TYPES[bloom] || ["essay","reflection"];
+  ALL_TYPES.forEach(t => { scores[t] = bloomCandidates.includes(t) ? 4 : 0; });
+
+  // Role boosting
+  const roleBoost = {
+    transparent: { reflection:3, portfolio:2, peer_review:2, annotated_bibliography:1 },
+    collaborator: { case_simulation:3, project_individual:3, project_group:2 },
+    critique:     { essay:2, presentation:2, oral_exam:2, annotated_bibliography:2, reflection:2 }
+  };
+  const rb = roleBoost[aiRole] || {};
+  Object.entries(rb).forEach(([t, v]) => { scores[t] = (scores[t]||0) + v; });
+
+  // Domain boosting
+  const domainBoost = {
+    stem:           { lab_practical:4, project_individual:2, case_simulation:1 },
+    business:       { case_simulation:4, policy_brief:3, presentation:2 },
+    socialScience:  { policy_brief:4, annotated_bibliography:3, case_simulation:2, discussion:2 },
+    communication:  { creative_artifact:4, presentation:3, discussion:2 },
+    artsHumanities: { essay:3, creative_artifact:3, portfolio:2, reflection:2 },
+    law:            { essay:3, oral_exam:3, policy_brief:3, annotated_bibliography:2 },
+    education:      { reflection:3, project_individual:2, portfolio:2 }
+  };
+  const db = domainBoost[analysis.primaryDomain] || {};
+  Object.entries(db).forEach(([t, v]) => { scores[t] = (scores[t]||0) + v; });
+
+  // Outcome-text specific boosts (most targeted layer)
+  const textBoosts = {};
+  if (analysis.subjects.includes("sourcesBased"))     { textBoosts.annotated_bibliography = 5; textBoosts.essay = 2; }
+  if (analysis.subjects.includes("policFocused"))     { textBoosts.policy_brief = 5; textBoosts.case_simulation = 2; }
+  if (analysis.subjects.includes("communityFocused")) { textBoosts.case_simulation = 3; textBoosts.discussion = 2; textBoosts.project_group = 2; }
+  if (analysis.subjects.includes("presentationSignal")){ textBoosts.presentation = 4; textBoosts.oral_exam = 2; }
+  if (analysis.subjects.includes("debateSignal"))     { textBoosts.oral_exam = 4; textBoosts.essay = 2; textBoosts.presentation = 2; }
+  if (analysis.subjects.includes("quantitative"))     { textBoosts.project_individual = 3; textBoosts.lab_practical = 2; }
+  if (analysis.subjects.includes("creative"))         { textBoosts.creative_artifact = 4; textBoosts.portfolio = 2; }
+  Object.entries(textBoosts).forEach(([t, v]) => { scores[t] = (scores[t]||0) + v; });
+
+  // Penalize high-AI-risk types when aiRole discourages them
+  if (aiRole === "transparent" || aiRole === "critique") {
+    // Minor penalty for the easiest to AI-complete types
+    ["essay","annotated_bibliography","policy_brief"].forEach(t => { scores[t] = (scores[t]||0) - 1; });
+  }
+
+  // Penalize types unsuitable for async-online
+  if (modality === "online-async") {
+    ["oral_exam","lab_practical","participation","case_simulation"].forEach(t => { scores[t] = (scores[t]||0) - 2; });
+  }
+
+  // Rank and pick top 4, ensuring type variety
+  const ranked = ALL_TYPES
+    .filter(t => AI_RISK_BASE[t] && (scores[t]||0) > 0)
+    .sort((a,b) => (scores[b]||0) - (scores[a]||0));
+
+  const result = [];
+  for (const t of ranked) {
+    if (result.length >= 4) break;
+    result.push(t);
+  }
+
+  // Fallback if not enough
+  if (result.length < 3) {
+    for (const t of bloomCandidates) {
+      if (!result.includes(t) && AI_RISK_BASE[t]) { result.push(t); if (result.length >= 4) break; }
+    }
+  }
+
+  return result.slice(0, 4);
+}
+
+function pickForbiddenTypes(bloom, analysis, modality) {
+  // Bloom-appropriate live assessment types only
+  const bloomLive = {
+    remember:   ["quiz","open_exam","participation","discussion"],
+    understand: ["discussion","open_exam","quiz","participation","oral_exam"],
+    apply:      ["lab_practical","case_simulation","presentation","oral_exam","open_exam"],
+    analyze:    ["oral_exam","case_simulation","presentation","discussion","open_exam"],
+    evaluate:   ["oral_exam","presentation","case_simulation","discussion"],
+    create:     ["presentation","lab_practical","oral_exam","case_simulation"]
+  };
+
+  const candidates = bloomLive[bloom] || ["oral_exam","presentation","case_simulation","discussion"];
+
+  // Domain-specific preference within live types
+  const domainPref = {
+    stem:           ["lab_practical","case_simulation","oral_exam","presentation"],
+    business:       ["case_simulation","presentation","oral_exam","discussion"],
+    socialScience:  ["oral_exam","presentation","case_simulation","discussion"],
+    communication:  ["presentation","discussion","oral_exam","case_simulation"],
+    artsHumanities: ["oral_exam","presentation","discussion","case_simulation"],
+    law:            ["oral_exam","case_simulation","presentation","discussion"],
+    education:      ["oral_exam","discussion","presentation","case_simulation"]
+  };
+  const preferred = domainPref[analysis.primaryDomain] || candidates;
+
+  // Score: higher for items that appear in both candidates AND preferred
+  const scored = [...new Set([...candidates, ...preferred])].map(t => ({
+    type: t,
+    score: (candidates.includes(t) ? 2 : 0) + (preferred.includes(t) ? 2 : 0) + (LIVE_TYPES.has(t) ? 1 : 0)
+  })).sort((a,b) => b.score - a.score);
+
+  return scored.slice(0, 4).map(s => s.type);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   DOMAIN-AWARE LANGUAGE
+════════════════════════════════════════════════════════════════ */
+const DOMAIN_LANG = {
+  stem:           { practitioner:"researcher",         context:"empirical context",        product:"research report or documentation",      deliverable:"data, findings, or technical document" },
+  business:       { practitioner:"professional",       context:"real-world business case",  product:"professional memo, deck, or report",    deliverable:"strategy document or analysis" },
+  socialScience:  { practitioner:"analyst",            context:"policy or social context",  product:"policy brief or analytical report",     deliverable:"evidence-based argument or recommendation" },
+  communication:  { practitioner:"communicator",       context:"communicative context",     product:"media artifact, pitch, or brief",       deliverable:"campaign, story, or strategic communication" },
+  artsHumanities: { practitioner:"scholar",            context:"interpretive context",      product:"analytical essay or critical response", deliverable:"interpretation, argument, or creative work" },
+  law:            { practitioner:"legal practitioner", context:"legal context",             product:"legal memo or brief",                   deliverable:"case analysis or legal argument" },
+  education:      { practitioner:"educator",           context:"instructional context",     product:"lesson plan or teaching artifact",      deliverable:"curriculum artifact or reflective document" },
+  general:        { practitioner:"professional",       context:"course context",            product:"written or multimedia artifact",        deliverable:"evidence of learning" }
+};
+function dl(domain) { return DOMAIN_LANG[domain] || DOMAIN_LANG.general; }
+
+/* ════════════════════════════════════════════════════════════════
+   CARD DESCRIPTIONS (enhanced, domain-aware)
+════════════════════════════════════════════════════════════════ */
+function getDescription(type, bloom, outcome, context, analysis) {
+  const d = dl(analysis.primaryDomain);
+  const verb = analysis.detectedVerb || "engage with";
+  const prog = context.program || "your program";
+  const schl = context.school || "American University";
+  const isRealWorld = analysis.subjects.includes("realWorld");
+  const isTheoretical = analysis.subjects.includes("theoretical");
+  const truncLO = outcome.length > 90 ? outcome.slice(0, 90) + "…" : outcome;
+
+  const templates = {
+    essay: `Students compose a focused analytical essay requiring them to ${verb} course content through a clear, evidence-based argument. The essay moves beyond summary: students must apply disciplinary frameworks, engage with relevant evidence, and demonstrate the kind of reasoning expected of a ${d.practitioner} working in ${isRealWorld ? "a real-world " + d.context : d.context}. Require a minimum of [X] academic sources and consider building in at least one draft-and-feedback cycle so that the writing process — not just the final product — is visible. A brief author's note explaining one key revision decision can add meaningful metacognitive value.`,
+
+    quiz: `A short, targeted quiz (5–10 items) designed to assess whether students can ${verb} the specific knowledge and concepts underlying this outcome: "${truncLO}". Most effective as low-stakes retrieval practice given early and often rather than as a high-stakes single event. Consider allowing one review-and-correct attempt, which deepens encoding and turns the quiz into a learning tool rather than a pure evaluation. Mix question types — short-answer or scenario-based items reveal understanding more than multiple choice alone.`,
+
+    open_exam: `An in-class written exam with an open or short-answer format, requiring students to ${verb} course material without preparation to look up answers. For this outcome, consider a scenario- or case-based prompt that asks students to apply and reason rather than recall facts. In-class conditions significantly reduce AI-assisted writing, but the most powerful open exams test genuine understanding by making the question genuinely unanswerable through memorization alone. Build in reading time and consider a two-part structure: brief response, then deeper extension.`,
+
+    discussion: `A structured discussion activity — asynchronous forum, live Socratic seminar, or facilitated small-group exchange — asking students to ${verb} in dialogue with peers. Discussions are most assessable when participation expectations are explicit: require a minimum of [X] original posts and [Y] substantive replies, and define what "substantive" means using the learning outcome as your anchor. Consider a brief synthesis post at the end of the week asking students to identify one idea they changed their mind about through the discussion.`,
+
+    participation: `Structured, assessed participation in class activities, discussions, or collaborative tasks tied directly to this outcome. Most effective when expectations are made concrete — not frequency alone, but quality of contribution. For "${truncLO}", consider defining participation as: demonstrating the ability to ${verb} in a live, responsive setting. Self-assessment logs or brief exit reflections can help students track and evidence their own participation meaningfully.`,
+
+    project_individual: `Students complete an individual project focused on applying this outcome — "${truncLO}" — within their own course or ${d.context}. The project unfolds in stages (proposal or framing statement, draft, peer feedback, final submission) so that the student's thinking process is visible throughout, not just in the final product. The deliverable should include both the ${d.product} and a brief design rationale or reflection explaining the key decisions made — this combination makes AI-assisted shortcuts much harder to hide and much less useful.`,
+
+    project_group: `A collaborative project requiring a small group (3–4 students) to ${verb} together to produce a shared ${d.product} that addresses this outcome. Groups benefit most from clearly divided roles and a structured process — consider requiring individual contribution logs and a brief peer assessment so that each member's thinking is visible alongside the group deliverable. The best group projects are designed so that the whole is only achievable through genuine collaboration, not parallel individual work pasted together.`,
+
+    presentation: `Students prepare and deliver a [10–15 minute] presentation demonstrating their ability to ${verb}, followed by a required live Q&A of at least [5 minutes]. The Q&A component is essential: it requires students to respond to unexpected questions in real time, making genuine understanding visible in ways that prepared remarks cannot. Consider requiring a single visual aid — one slide, one diagram, one artifact — that forces students to distill their argument to its essence. Presentations for this outcome should be assessed on disciplinary reasoning, not production quality.`,
+
+    oral_exam: `A structured oral examination in which students respond in real time to questions designed to surface their ability to ${verb}. The oral format is particularly powerful for this outcome because it requires genuine understanding in a live, responsive setting — there is no opportunity to rely on pre-prepared or AI-generated text. Consider a 10–15 minute format with 2–3 core questions and 1–2 follow-ups that shift based on the student's response. Rubric criteria should focus on reasoning quality, use of evidence, and disciplinary language rather than performance polish.`,
+
+    portfolio: `Students assemble a portfolio of [3–5] artifacts — including drafts, final work, peer feedback received, and revision evidence — that together demonstrate their developing ability to ${verb} over the course of the semester. The portfolio requires a framing reflection that explicitly traces the student's growth, connects each artifact to the learning outcome ("${truncLO}"), and explains the key choices made in revision. A portfolio grade should weight the reflection and evidence of growth heavily alongside the artifacts themselves.`,
+
+    lab_practical: `Students complete a structured practical task or lab activity requiring them to ${verb} in real time, using course tools, methods, or frameworks within ${isRealWorld ? "a realistic scenario" : "a structured environment"}. The task should be timed, observed (in-person or recorded), and graded on process as much as outcome — what decisions did the student make, and why? For this outcome, consider building in a brief verbal debrief immediately after the task: "Walk me through your reasoning at [key decision point]." This debrief is often more revealing than the artifact itself.`,
+
+    case_simulation: `Students engage with a realistic ${d.context} scenario or case that requires them to ${verb} under structured conditions, drawing on course frameworks and discipline-specific reasoning. The simulation might be run individually or in small groups with a structured debrief. For maximum learning value, design the case so that there is no single right answer — the goal is to assess the quality of reasoning, use of evidence, and ability to ${verb} in ambiguous conditions. A "pitch" or "defense" component, in which groups briefly explain their decisions, adds accountability and mirrors professional practice.`,
+
+    peer_review: `Students give and receive structured feedback on each other's work using a protocol tied directly to this learning outcome. Peer review is most educationally valuable when students review sufficiently developed work (not first drafts), when the protocol asks for specific, evidence-based observations rather than general impressions, and when students must act on the feedback they receive. Consider requiring a brief "revision memo" in which students summarize what they changed based on peer feedback and why — this closes the loop and makes the process assessable.`,
+
+    reflection: `Students compose a structured reflection examining their own experience of ${verb}-ing the course content — not just what they learned, but how their thinking has changed, what they would do differently, and where they still have questions. Reflections should be anchored with specific prompts tied to "${truncLO}" rather than left open-ended. Consider a multi-checkpoint format (early, mid, and end of term) that captures development over time. The most generative reflections ask students to be honest about difficulty and uncertainty, not just to report on success.`,
+
+    annotated_bibliography: `Students compile an annotated bibliography of [8–12] sources relevant to this outcome, with each annotation providing: a summary of the source's argument or findings, an evaluation of its credibility and relevance, and an explanation of how the student intends to use it in their own work. This assessment makes research process visible and assessable — students cannot rely on AI-generated summaries if they are required to evaluate and situate each source within their specific argument. Require at least [X] peer-reviewed sources and [Y] primary sources or practitioner materials.`,
+
+    policy_brief: `Students produce a professional-style policy brief or recommendations memo addressed to a specific, named audience (a policymaker, organizational leader, community stakeholder). The brief must ${verb} course content to develop a concrete recommendation supported by evidence from multiple sources. Policy briefs reward concision, clarity of argument, and real-world applicability — qualities that require genuine understanding of both the discipline and the context. A brief "pitch" or elevator summary at the beginning forces students to distill their argument to its essential claim.`,
+
+    creative_artifact: `Students produce an original creative artifact — a [short film, visual essay, podcast, designed object, narrative, digital prototype, or other medium appropriate to the discipline] — that demonstrates their ability to ${verb} through creative practice. The artifact should be accompanied by a brief artist's or designer's statement (250–400 words) explaining the key decisions made, how the work engages with the learning outcome, and what the student would do differently with more time or resources. The statement ensures the artifact is read as disciplinary work, not just creative expression.`
+  };
+
+  return templates[type] || `Students complete a ${(TYPE_LABELS[type]||type).toLowerCase()} activity focused on this outcome: "${truncLO}". Adapt the format, evidence requirements, and deliverables to your specific course and students. Consider how the task requires students to ${verb} in a way that is genuinely discipline-appropriate and resistant to surface-level responses.`;
+}
+
+function getScaffoldNote(type, bloom, courseLevel) {
+  const levelNotes = {
+    "intro-ug": "For lower-division students, scaffold the task explicitly: provide a worked example, a structured template, or a model of the expected quality before students begin independently.",
+    "upper-ug": "At this level, consider giving students one or more design decisions — topic, audience, format, or analytical lens — to exercise disciplinary judgment rather than following a prescribed path.",
+    "masters": "Draw on the professional backgrounds students bring: allow them to situate the task within a domain they know, and use the peer group as a resource — structured peer consultation during the process often produces stronger individual work.",
+    "phd": "Consider how this assessment might contribute to the student's scholarly development: a conference paper, a dissertation chapter section, a literature synthesis that will have ongoing use — rather than an artifact that exists solely for evaluation."
+  };
+  return levelNotes[courseLevel] || levelNotes["upper-ug"];
+}
+
+function getAiRoleNote(aiRole, type) {
+  const notes = {
+    forbidden: {
+      default:"AI use is not permitted in this assessment. The design should make that prohibition meaningful — not just stated in the prompt. This type of live, in-class assessment is effective precisely because it requires students to demonstrate understanding in real time: there is no opportunity to rely on AI-generated text, and genuine knowledge becomes unavoidable. Consider how you will communicate to students why this assessment is structured this way — connecting it to the learning and professional judgment you want them to build.",
+      oral_exam:"Oral examination is the gold standard for Forbidden Tool assessments. Students must demonstrate real-time understanding under questioning, respond to unexpected follow-ups, and show disciplinary reasoning without any preparation beyond their own knowledge. Design 3–4 core questions and 1–2 probing follow-ups that shift based on the student's responses. Grade on reasoning quality and use of evidence, not polish or fluency.",
+      presentation:"Live presentation with mandatory Q&A is naturally resistant to AI reliance. Prepare 2–3 follow-up questions in advance that go well beyond any prepared script. Grade the Q&A response as heavily as the presentation itself — that is where genuine understanding (or its absence) becomes visible.",
+      case_simulation:"An in-class case simulation requires students to reason and respond in real time, collaborating with peers to solve a problem that has no pre-prepared answer. Because students cannot know the case in advance, they must draw on genuine course knowledge and disciplinary judgment. A brief verbal debrief — asking each group to explain their key decision — adds accountability and depth.",
+      open_exam:"An in-class written exam under timed, supervised conditions is one of the clearest Forbidden Tool designs. For this learning outcome, make the prompt scenario-based rather than recall-based: give students a situation they could not have anticipated, and ask them to reason through it using course frameworks. This tests genuine understanding, not memorization.",
+      discussion:"A facilitated in-class discussion requires students to engage in real time, build on each other's contributions, and demonstrate understanding through the quality of their spoken participation. Structure it to require students to reference specific evidence, take positions, and respond to challenge — passive attendance should not count. Consider using observation rubrics or brief post-discussion written exit reflections as evidence of individual engagement.",
+      participation:"Assessed participation in in-class activities places the learning (and the evidence of it) in the room, in real time. For a Forbidden Tool design, make participation expectations discipline-specific: what does it mean to analyze, evaluate, or contribute as someone in your field? Make those expectations visible to students in advance so participation feels purposeful rather than performative."
+    },
+    transparent: {
+      default:"Ask students to include an AI Use Statement documenting: which tools they used, the prompts they entered, what the AI produced, and — most importantly — how they evaluated and modified that output. Frame this documentation as evidence of their own thinking process: the AI use log is itself assessable. Weak logs (\"I used ChatGPT to help me write\") versus strong logs (specific prompts, specific revisions, specific justifications) reveal the quality of student engagement.",
+      essay:"Require an AI Use Appendix: tool(s) used, one or more example prompts entered, what the AI produced, and a paragraph explaining how the student's own expertise, argument, or perspective shaped what they kept, revised, or discarded.",
+      project_individual:"Build an AI Documentation component into the project rubric. Students should be able to explain every AI-assisted decision in a brief debrief conversation or written log. The documentation grade should carry real weight — not a checkbox.",
+      reflection:"A metacognitive reflection on AI use can be one of the most generative assignments you assign: where did the tool help? Where did it miss your disciplinary context? What did you have to know in order to evaluate its output? This reflection reveals expertise more than the work product itself."
+    },
+    collaborator: {
+      default:"Design a specific phase in the assignment where AI use is required and explicit: brainstorming, first draft, literature scan, data analysis, feedback round. Students must document their AI interactions at that phase, then demonstrate human judgment — through revision, critique, or extension — in the phases that follow. The key design question: what decision in this assignment requires expertise that AI cannot replicate? Make that decision prominent and grade-bearing.",
+      essay:"Have students use AI to generate a first draft or outline, then require a documented revision process showing where and why they departed from the AI output. Grade the revision and the rationale at least as heavily as the final essay.",
+      case_simulation:"Require students to use AI to generate an initial case analysis or recommendation, then critique and revise it using course frameworks, disciplinary evidence, and the reasoning skills they have built. The gap between AI output and expert judgment becomes the central learning artifact.",
+      project_individual:"Build AI into a defined workflow phase (ideation, prototype feedback, literature synthesis). Students submit both their AI interaction log AND their rationale for what they kept, changed, and rejected — making disciplinary judgment visible and assessable."
+    },
+    critique: {
+      default:"Provide students with AI-generated output relevant to this outcome — an essay, analysis, recommendation, code, image, argument — and ask them to evaluate it using course knowledge and disciplinary standards. Where is the AI credible? Where does it oversimplify, misapply a framework, or miss contextual nuance that a trained mind would catch? The critique IS the evidence of learning.",
+      essay:"Have students fact-check, annotate, or formally critique an AI-generated essay on the course topic. Where does the AI get it right? Where does it fail — factually, interpretively, or disciplinarily? Their critique demonstrates what they actually know.",
+      presentation:"Ask students to present a \"response\" to an AI-generated argument or analysis: where they agree, where they correct, and what knowledge or judgment the AI lacked. The presentation format forces them to make the critique legible to an audience.",
+      reflection:"Ask students to prompt an AI tool with the learning outcome and then reflect: Where was the AI's response credible? Where did their own disciplinary knowledge produce something the AI could not? This reflection makes expertise concrete and visible."
+    }
+  };
+
+  const roleNotes = notes[aiRole] || notes.transparent;
+  return roleNotes[type] || roleNotes.default;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   RISK COMPUTATION
+════════════════════════════════════════════════════════════════ */
+function computeRisk(base, bloom, aiPolicy, modality) {
+  let score = 0;
+  if (base.isTakeHome) score += 2;
+  if (!base.personalized) score += 1;
+  if (!base.hasProcess) score += 1;
+  if (!base.hasInClass) score += 1;
+  if (aiPolicy === "hidden") score += 1;
+  if (aiPolicy === "transparent" || aiPolicy === "collaborator" || aiPolicy === "critique") score -= 1;
+  if (bloom === "evaluate" || bloom === "create") score -= 1;
+  if (modality === "online-async" && base.hasInClass) score += 1;
+
+  let level = "low";
+  if (score >= 5) level = "high";
+  else if (score >= 3) level = "medium";
+  return level;
+}
+
+function riskNote(base, level) {
+  const parts = [];
+  if (base.hasInClass) parts.push("includes live/in-class component");
+  if (base.personalized) parts.push("requires personal context");
+  if (base.hasProcess) parts.push("includes process evidence");
+  if (base.isTakeHome) parts.push("has take-home component");
+  return level.charAt(0).toUpperCase() + level.slice(1) + " AI misuse exposure — " + (parts.join("; ") || "no specific mitigators") + ".";
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SPARK QUESTIONS
+════════════════════════════════════════════════════════════════ */
+function generateSparks(bloom, aiRole, analysis, courseLevel) {
+  const pool = {
+    universal: [
+      "What would authentic demonstration of this skill look like in your specific discipline or field — not in a generic academic context?",
+      "If a student submitted polished work but could not explain their reasoning in a conversation, would you know they had met this outcome?",
+      "Could students have meaningful choice in format, topic, or audience while still demonstrating the same learning outcome?",
+      "Is there a real audience, client, or community context that would make this task feel meaningful rather than performative?",
+      "What version of this assessment would push students who are already strong in this area to demonstrate excellence, not just competence?",
+      "Could this assessment be staged — low-stakes practice, then higher-stakes independent application — rather than a single summative event?"
+    ],
+    bloom: {
+      remember:["Is recall actually the goal, or is it a prerequisite for a higher-order task you care more about? Could this assessment go one level deeper?","Could recognition-level knowledge be assessed through retrieval practice distributed across the term rather than concentrated in one exam?"],
+      understand:["Can students demonstrate understanding by teaching it to someone else — a peer, a younger student, a non-expert audience?","Would asking students to generate their own examples of the concept reveal more than asking them to define or summarize it?"],
+      apply:["What is the most realistic professional or real-world context in which a student in your discipline would actually apply this skill after graduation?","What would happen if you gave students a slightly flawed or incomplete scenario — one with missing information or competing constraints — and asked them to navigate it?"],
+      analyze:["What would comparing two contrasting cases, texts, datasets, or positions reveal about the depth of student analytical thinking?","Could students build an analysis collaboratively and then write a brief individual reflection on where they agreed or diverged from the group?"],
+      evaluate:["What criteria do experts in your discipline actually use to make this kind of judgment? Could students develop or co-create the rubric?","Could the evaluative judgment be made about a peer's work, a professional artifact, or an AI-generated output — rather than always about course readings?"],
+      create:["What creative constraint — a specific format, word limit, audience, or design challenge — would sharpen thinking rather than limit it?","Could students present or publish their creations to a real or simulated audience beyond the instructor?"]
+    },
+    aiRole: {
+      forbidden:["What elements of this assessment require students to demonstrate understanding in real time — where there is genuinely no shortcut?","If a student completed this assessment successfully, what would you know about them that you could not learn from a written submission?"],
+      transparent:["What would an AI use log actually tell you about how a student engaged with the tool? What documentation would be most meaningful to you — and most meaningful to the student's own reflection?","How would you design a brief debrief or conversation that lets students explain their AI-assisted process in their own words?"],
+      collaborator:["At what point in this assignment does the task genuinely require human judgment, lived experience, or disciplinary expertise that AI cannot replicate? Is that point prominent and grade-bearing?","How would you help students recognize when AI output is good enough to use, when it needs revision, and when it should be discarded entirely?"],
+      critique:["What specific AI limitation — factual, interpretive, disciplinary, or ethical — would be most illuminating for students in your field to encounter and push back on?","Could students document their critique process and reflect on what their own expertise allowed them to see that the AI missed?"]
+    },
+    level: {
+      "intro-ug":["For students new to this material, what scaffolding — a worked example, a model, a structured template — would help them produce genuine work rather than surface-level responses?"],
+      "upper-ug":["What complexity or genuine ambiguity could you build into this task that would push students beyond formulaic answers?"],
+      "masters":["How might you build in peer expertise — students drawing on their own professional backgrounds — as a resource within this assessment?"],
+      "phd":["Could this assessment contribute something to the student's scholarly development — a conference paper, a dissertation section, a dataset — rather than existing solely for evaluation?"]
+    }
+  };
+
+  const selected = [];
+  const add = (arr) => { if (arr && arr.length) { const q = arr[Math.floor(Math.random() * arr.length)]; if (!selected.includes(q)) selected.push(q); } };
+
+  // Always 2 universal
+  const shuffled = [...pool.universal].sort(() => Math.random() - .5);
+  selected.push(shuffled[0]); selected.push(shuffled[1]);
+
+  // 1-2 bloom-specific
+  const bqs = pool.bloom[bloom] || [];
+  if (bqs[0]) selected.push(bqs[0]);
+  if (bqs[1]) selected.push(bqs[1]);
+
+  // 2 AI role
+  const aqs = pool.aiRole[aiRole] || [];
+  if (aqs[0]) selected.push(aqs[0]);
+  if (aqs[1]) selected.push(aqs[1]);
+
+  // 1 level-specific
+  add(pool.level[courseLevel]);
+
+  return [...new Set(selected)].slice(0, 7);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   PROMPT GENERATOR
+════════════════════════════════════════════════════════════════ */
+function buildPrompt(outcome, bloom, courseLevel, modality, aiRole, school, program, cardTitles) {
+  const levels = {"intro-ug":"lower-division undergraduate","upper-ug":"upper-division undergraduate","masters":"master's level","phd":"doctoral"};
+  const blooms = {remember:"Remember — recall, recognize",understand:"Understand — explain, interpret, summarize",apply:"Apply — use, implement, demonstrate",analyze:"Analyze — examine, compare, differentiate",evaluate:"Evaluate — judge, argue, appraise, recommend",create:"Create — design, produce, synthesize"};
+  const roles = {
+    forbidden:"AI use is not permitted. The assessment should be designed so that the prohibition is meaningful — preferring live, oral, or in-class formats where genuine understanding must be demonstrated in real time.",
+    transparent:"AI is allowed with disclosure. Students must document their AI use, cite the tools, and explain how they modified or built on AI output. The documentation itself is assessable.",
+    collaborator:"AI use is required as part of the workflow. Students must actively engage with AI at a defined stage, evaluate its output, and make explicit decisions about what to keep, revise, or discard.",
+    critique:"Students evaluate, challenge, fact-check, or improve AI-generated content using their disciplinary knowledge and the course frameworks they have developed."
+  };
+  const existing = cardTitles.length ? cardTitles.join(", ") : "none generated yet";
+
+  return `You are a course design expert helping a university instructor design effective, authentic assessments.
+
+COURSE CONTEXT
+School: ${school || "American University"}
+Program / Department: ${program || "not specified"}
+Course level: ${levels[courseLevel] || courseLevel}
+Modality: ${modality}
+Learning outcome: "${outcome}"
+Bloom's Taxonomy level: ${blooms[bloom] || bloom}
+
+DESIRED AI ROLE IN THIS ASSESSMENT
+${roles[aiRole] || roles.transparent}
+
+EXISTING SUGGESTIONS (already generated)
+The following assessment types have been suggested: ${existing}. Please suggest 2–3 alternatives or complementary approaches that offer something meaningfully different in format, method, or evidence of learning.
+
+FOR EACH NEW SUGGESTION, PLEASE PROVIDE:
+1. A descriptive title
+2. A 3–4 sentence description of what students do
+3. How it directly evidences the learning outcome above
+4. One concrete scaffolding tip for ${levels[courseLevel] || "this course level"} students
+5. One specific note on how the AI role described above is integrated or addressed in the design
+
+Make suggestions discipline-appropriate for ${program || "the field"} and avoid generic academic formats when more authentic, discipline-specific alternatives are available.`;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   GENERATION & RENDER
+════════════════════════════════════════════════════════════════ */
+let currentPromptText = "";
+
+function generateAndRender() {
+  const outcome = document.getElementById("outcomeText").value.trim();
+  if (!outcome) { alert("Please enter a learning outcome before generating."); return; }
+
+  const bloom     = document.getElementById("bloomLevel").value;
+  const courseLevel = document.getElementById("courseLevel").value;
+  const modality  = document.getElementById("modality").value;
+  const aiRole    = document.querySelector('input[name="aiRole"]:checked').value;
+  const school    = document.getElementById("schoolSelect").value;
+  const program   = document.getElementById("programSelect").value;
+  const context   = { school, program };
+
+  const analysis  = analyzeOutcome(outcome);
+  const types     = pickTypes(bloom, aiRole, analysis, modality);
+
+  // Populate LO display
+  document.getElementById("loText").textContent = outcome;
+
+  // Build cards
+  const grid = document.getElementById("cardsGrid");
+  grid.innerHTML = "";
+  const cardTitles = [];
+
+  types.forEach(type => {
+    const base  = AI_RISK_BASE[type];
+    const risk  = computeRisk(base, bloom, aiRole, modality);
+    const desc  = getDescription(type, bloom, outcome, context, analysis);
+    const scaffold = getScaffoldNote(type, bloom, courseLevel);
+    const aiNote = getAiRoleNote(aiRole, type);
+    const title = TYPE_LABELS[type] || type;
+    cardTitles.push(title);
+
+    const stakes = ["analyze","evaluate","create"].includes(bloom) ? "High" : ["apply"].includes(bloom) ? "Medium" : "Low";
+    const weightRanges = { remember:"5–10%", understand:"10–15%", apply:"15–25%", analyze:"15–25%", evaluate:"20–35%", create:"20–40%" };
+    const gradeEffort = ["essay","project_individual","project_group","portfolio","reflection","policy_brief","creative_artifact"].includes(type) ? "High grading effort" : ["quiz","open_exam","participation"].includes(type) ? "Low grading effort" : "Moderate grading effort";
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <button class="copy-card-btn" onclick="copyCard(this, \`${escapeForAttr(title + '\n\n' + desc + '\n\nScaffolding note: ' + scaffold + '\n\nAI Role (' + aiRole + '): ' + aiNote)}\`)">Copy</button>
+      <div class="card-type">${TYPE_LABELS[type] || type}</div>
+      <div class="card-title">${title}</div>
+      <div class="card-chips">
+        <span class="chip">${stakes} stakes</span>
+        <span class="chip">Weight: ${weightRanges[bloom]}</span>
+        <span class="chip">${gradeEffort}</span>
+      </div>
+      <div class="card-desc">${desc}</div>
+      <div class="card-scaffold"><strong style="font-size:.69rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)">Scaffolding</strong><br>${scaffold}</div>
+      <div class="card-ai-note">
+        <div class="card-ai-note-label">AI Role — ${getRoleName(aiRole)}</div>
+        ${aiNote}
+      </div>
+      <div class="card-footer">
+        <span class="risk-pill ${risk}">AI misuse: ${risk}</span>
+        <span class="risk-note">${riskNote(base, risk)}</span>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  // Spark questions
+  const sparks = generateSparks(bloom, aiRole, analysis, courseLevel);
+  const sparkList = document.getElementById("sparkList");
+  sparkList.innerHTML = "";
+  sparks.forEach(q => {
+    const li = document.createElement("li");
+    li.textContent = q;
+    sparkList.appendChild(li);
+  });
+
+  // Prompt
+  currentPromptText = buildPrompt(outcome, bloom, courseLevel, modality, aiRole, school, program, cardTitles);
+  document.getElementById("promptBox").textContent = currentPromptText;
+
+  // Context line
+  const bloomLabels = {remember:"Remember",understand:"Understand",apply:"Apply",analyze:"Analyze",evaluate:"Evaluate",create:"Create"};
+  const roleName = getRoleName(aiRole);
+  const ctx = [school||"AU", bloomLabels[bloom], roleName].filter(Boolean).join(" · ");
+  document.getElementById("outputContext").textContent = ctx;
+
+  // Print meta
+  const printDate = new Date().toLocaleDateString("en-US", {year:"numeric",month:"long",day:"numeric"});
+  document.getElementById("printMeta").innerHTML =
+    `Generated: ${printDate}<br>Outcome: "${outcome.length > 120 ? outcome.slice(0,120)+"…" : outcome}"<br>` +
+    `School: ${school||"Not specified"} | Program: ${program||"Not specified"} | Bloom's: ${bloomLabels[bloom]} | AI Role: ${roleName} | Level: ${courseLevel}`;
+
+  // Show output
+  const section = document.getElementById("outputSection");
+  section.classList.add("visible");
+  setTimeout(() => section.scrollIntoView({ behavior:"smooth", block:"start" }), 80);
+}
+
+function getRoleName(aiRole) {
+  return {forbidden:"AI as Forbidden Tool",transparent:"AI as Transparent Partner",collaborator:"AI as Required Collaborator",critique:"AI as Subject of Critique"}[aiRole] || aiRole;
+}
+
+function escapeForAttr(str) {
+  return str.replace(/\\/g,"\\\\").replace(/`/g,"\\`").replace(/\$/g,"\\$");
+}
+
+/* ════════════════════════════════════════════════════════════════
+   UI ACTIONS
+════════════════════════════════════════════════════════════════ */
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+  document.getElementById("themeIcon").textContent = isDark ? "🌙" : "☀️";
+  document.getElementById("themeLabel").textContent = isDark ? "Dark Mode" : "Light Mode";
+}
+
+function copyPrompt(btn) {
+  navigator.clipboard.writeText(currentPromptText).then(() => {
+    const orig = btn.textContent; btn.textContent = "Copied!";
+    setTimeout(() => btn.textContent = orig, 2200);
+  }).catch(() => alert("Copy failed — you can select and copy the text manually."));
+}
+
+function copyCard(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent; btn.textContent = "Copied!";
+    setTimeout(() => btn.textContent = orig, 2000);
+  }).catch(() => alert("Copy failed — select and copy manually."));
+}
+
+function downloadPDF() {
+  window.print();
+}
+
+/* ════════════════════════════════════════════════════════════════
+   INITIALIZATION
+════════════════════════════════════════════════════════════════ */
+function initSchoolProgram() {
+  const ss = document.getElementById("schoolSelect");
+  const ps = document.getElementById("programSelect");
+
+  AU_SCHOOLS.forEach(s => { const o = document.createElement("option"); o.value = o.textContent = s; ss.appendChild(o); });
+
+  ss.addEventListener("change", () => {
+    ps.innerHTML = '<option value="">Select a program</option>';
+    const progs = AU_PROGRAMS[ss.value] || [];
+    progs.forEach(p => { const o = document.createElement("option"); o.value = o.textContent = p; ps.appendChild(o); });
+  });
+}
+
+function initRoleCards() {
+  document.querySelectorAll('input[name="aiRole"]').forEach(radio => {
+    radio.addEventListener("change", () => {
+      document.querySelectorAll(".role-card").forEach(c => c.classList.remove("selected"));
+      radio.closest(".role-card").classList.add("selected");
+    });
+  });
+}
+
+document.getElementById("generateBtn").addEventListener("click", generateAndRender);
+document.addEventListener("DOMContentLoaded", () => { initSchoolProgram(); initRoleCards(); });
+</script>
+</body>
+</html>
