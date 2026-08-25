@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="'Montserrat', system-ui, sans-serif">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap');</style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="720" fill="#f5f7fc"/>
+  <rect x="0" y="0" width="6" height="720" fill="#2358CF"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1200" height="80" fill="#ffffff"/>
+  <rect x="0" y="77" width="1200" height="3" fill="#2358CF"/>
+  <text x="60" y="36" font-size="10" font-weight="800" letter-spacing="2.2" fill="#2358CF">ASSESSMENT DESIGN TOOL</text>
+  <text x="60" y="62" font-size="24" font-weight="800" fill="#1a2847">The Four Roles of AI in Assessment</text>
+  <text x="840" y="44" font-size="12" fill="#3d5278">The framework that shapes every</text>
+  <text x="840" y="62" font-size="12" fill="#3d5278">assessment card in your output</text>
+  <rect x="1084" y="22" width="80" height="32" rx="6" fill="#eef4ff"/>
+  <text x="1124" y="43" font-size="10" font-weight="700" letter-spacing="1.4" fill="#2358CF" text-anchor="middle">AU CFE</text>
+
+  <!-- App shadow + frame -->
+  <rect x="33" y="91" width="1140" height="490" rx="9" fill="#cdd8ef"/>
+  <rect x="30" y="88" width="1140" height="490" rx="9" fill="#ffffff" stroke="#cdd8ef" stroke-width="1"/>
+  <!-- Title bar -->
+  <rect x="30" y="88" width="1140" height="32" rx="9" fill="#1a2847"/>
+  <rect x="30" y="104" width="1140" height="16" fill="#1a2847"/>
+  <circle cx="54" cy="104" r="5" fill="#dc2626" opacity="0.7"/>
+  <circle cx="70" cy="104" r="5" fill="#e67e22" opacity="0.7"/>
+  <circle cx="86" cy="104" r="5" fill="#16a34a" opacity="0.7"/>
+  <text x="600" y="110" font-size="9.5" font-weight="600" fill="rgba(255,255,255,0.7)" text-anchor="middle">Assessment Design Tool — Center for Faculty Excellence · American University</text>
+
+  <!-- ═══ SIDEBAR BACKGROUND (right panel) ═══ -->
+  <rect x="752" y="120" width="418" height="458" fill="#f5f7fc"/>
+  <line x1="752" y1="120" x2="752" y2="578" stroke="#cdd8ef" stroke-width="1"/>
+
+  <!-- ═══ LEFT PANEL: ROLE SELECTOR ═══ -->
+
+  <!-- Eyebrow label -->
+  <text x="44" y="136" font-size="7.5" font-weight="800" letter-spacing="0.8" fill="#2358CF">WHAT ROLE DO YOU WANT AI TO PLAY IN THIS ASSESSMENT?</text>
+
+  <!-- ── CARD 1: Forbidden Tool (unselected) ── x=44, y=148, w=344, h=172 -->
+  <rect x="44" y="148" width="344" height="172" rx="10" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1.5"/>
+  <text x="216" y="172" font-size="7" font-weight="700" letter-spacing="1" fill="#5a7390" text-anchor="middle">ROLE 01</text>
+  <text x="216" y="192" font-size="11" font-weight="800" fill="#1a2847" text-anchor="middle">Forbidden Tool</text>
+  <line x1="64" y1="202" x2="368" y2="202" stroke="#eef2fb" stroke-width="1"/>
+  <text x="216" y="219" font-size="7.5" fill="#5a7390" text-anchor="middle">AI use is not permitted — assessment</text>
+  <text x="216" y="233" font-size="7.5" fill="#5a7390" text-anchor="middle">design should make this meaningful</text>
+  <line x1="64" y1="243" x2="368" y2="243" stroke="#eef2fb" stroke-width="1"/>
+  <text x="216" y="260" font-size="7" fill="#9cb4d4" text-anchor="middle">The strongest designs use live, oral, or</text>
+  <text x="216" y="273" font-size="7" fill="#9cb4d4" text-anchor="middle">in-class formats where AI is irrelevant</text>
+  <text x="216" y="286" font-size="7" fill="#9cb4d4" text-anchor="middle">or impossible to rely on</text>
+  <text x="216" y="308" font-size="7" fill="#9cb4d4" text-anchor="middle">↑ prefers live assessment types</text>
+
+  <!-- ── CARD 2: Transparent Partner (SELECTED) ── x=396, y=148, w=344, h=172 -->
+  <rect x="396" y="148" width="344" height="172" rx="10" fill="#eef4ff" stroke="#2358CF" stroke-width="2"/>
+  <!-- Selected indicator dot -->
+  <circle cx="720" cy="162" r="6" fill="#2358CF"/>
+  <text x="716" y="166" font-size="8" font-weight="800" fill="#ffffff" text-anchor="middle">✓</text>
+  <text x="568" y="172" font-size="7" font-weight="700" letter-spacing="1" fill="#2358CF" text-anchor="middle">ROLE 02</text>
+  <text x="568" y="192" font-size="11" font-weight="800" fill="#1a2847" text-anchor="middle">Transparent Partner</text>
+  <line x1="416" y1="202" x2="720" y2="202" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="568" y="219" font-size="7.5" fill="#2358CF" text-anchor="middle">AI is allowed with documentation</text>
+  <text x="568" y="233" font-size="7.5" fill="#2358CF" text-anchor="middle">and citation from students</text>
+  <line x1="416" y1="243" x2="720" y2="243" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="568" y="260" font-size="7" fill="#3d5278" text-anchor="middle">Students show which tools they used,</text>
+  <text x="568" y="273" font-size="7" fill="#3d5278" text-anchor="middle">what prompts they entered, and how</text>
+  <text x="568" y="286" font-size="7" fill="#3d5278" text-anchor="middle">they modified the AI output</text>
+  <text x="568" y="308" font-size="7" fill="#2358CF" text-anchor="middle">↑ documentation is assessable</text>
+
+  <!-- ── CARD 3: Required Collaborator (unselected) ── x=44, y=330, w=344, h=172 -->
+  <rect x="44" y="330" width="344" height="172" rx="10" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1.5"/>
+  <text x="216" y="354" font-size="7" font-weight="700" letter-spacing="1" fill="#5a7390" text-anchor="middle">ROLE 03</text>
+  <text x="216" y="374" font-size="11" font-weight="800" fill="#1a2847" text-anchor="middle">Required Collaborator</text>
+  <line x1="64" y1="384" x2="368" y2="384" stroke="#eef2fb" stroke-width="1"/>
+  <text x="216" y="401" font-size="7.5" fill="#5a7390" text-anchor="middle">AI use is mandated as part of</text>
+  <text x="216" y="415" font-size="7.5" fill="#5a7390" text-anchor="middle">the task workflow</text>
+  <line x1="64" y1="425" x2="368" y2="425" stroke="#eef2fb" stroke-width="1"/>
+  <text x="216" y="442" font-size="7" fill="#9cb4d4" text-anchor="middle">Students must evaluate AI output</text>
+  <text x="216" y="455" font-size="7" fill="#9cb4d4" text-anchor="middle">and make explicit decisions about</text>
+  <text x="216" y="468" font-size="7" fill="#9cb4d4" text-anchor="middle">what to keep, revise, or discard</text>
+
+  <!-- ── CARD 4: Subject of Critique (unselected) ── x=396, y=330, w=344, h=172 -->
+  <rect x="396" y="330" width="344" height="172" rx="10" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1.5"/>
+  <text x="568" y="354" font-size="7" font-weight="700" letter-spacing="1" fill="#5a7390" text-anchor="middle">ROLE 04</text>
+  <text x="568" y="374" font-size="11" font-weight="800" fill="#1a2847" text-anchor="middle">Subject of Critique</text>
+  <line x1="416" y1="384" x2="720" y2="384" stroke="#eef2fb" stroke-width="1"/>
+  <text x="568" y="401" font-size="7.5" fill="#5a7390" text-anchor="middle">Students evaluate, challenge,</text>
+  <text x="568" y="415" font-size="7.5" fill="#5a7390" text-anchor="middle">or improve AI-generated output</text>
+  <line x1="416" y1="425" x2="720" y2="425" stroke="#eef2fb" stroke-width="1"/>
+  <text x="568" y="442" font-size="7" fill="#9cb4d4" text-anchor="middle">Highest-order engagement —</text>
+  <text x="568" y="455" font-size="7" fill="#9cb4d4" text-anchor="middle">developing disciplinary judgment</text>
+  <text x="568" y="468" font-size="7" fill="#9cb4d4" text-anchor="middle">about what AI gets wrong or misses</text>
+
+  <!-- Generate button -->
+  <rect x="44" y="516" width="696" height="36" rx="7" fill="#2358CF"/>
+  <text x="392" y="539" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">GENERATE ASSESSMENT IDEAS →</text>
+
+  <!-- ═══ RIGHT PANEL: SIDEBAR ═══ -->
+  <text x="766" y="138" font-size="7.5" font-weight="800" letter-spacing="1.2" fill="#2358CF">THE FOUR ROLES OF AI IN STUDENT LEARNING</text>
+
+  <!-- Role 1: Forbidden Tool -->
+  <text x="766" y="160" font-size="7" font-weight="700" letter-spacing="0.5" fill="#9cb4d4">ROLE 01</text>
+  <text x="766" y="176" font-size="9.5" font-weight="700" fill="#3d5278">AI as Forbidden Tool</text>
+  <text x="766" y="193" font-size="7.5" fill="#5a7390">Design makes the prohibition meaningful —</text>
+  <text x="766" y="206" font-size="7.5" fill="#5a7390">not just stated. Live, oral, and in-class</text>
+  <text x="766" y="219" font-size="7.5" fill="#5a7390">formats work best; AI becomes irrelevant.</text>
+  <line x1="762" y1="232" x2="1158" y2="232" stroke="#cdd8ef" stroke-width="0.5"/>
+
+  <!-- Role 2: Transparent Partner (highlighted) -->
+  <rect x="758" y="238" width="402" height="4" rx="2" fill="#eef4ff"/>
+  <text x="766" y="258" font-size="7" font-weight="700" letter-spacing="0.5" fill="#2358CF">ROLE 02 — CURRENTLY SELECTED</text>
+  <text x="766" y="276" font-size="9.5" font-weight="700" fill="#2358CF">AI as Transparent Partner</text>
+  <text x="766" y="293" font-size="7.5" fill="#3d5278">Students can use AI but must document</text>
+  <text x="766" y="306" font-size="7.5" fill="#3d5278">how: which tools, what prompts, and how</text>
+  <text x="766" y="319" font-size="7.5" fill="#3d5278">they evaluated and modified the output.</text>
+  <line x1="762" y1="332" x2="1158" y2="332" stroke="#cdd8ef" stroke-width="0.5"/>
+
+  <!-- Role 3: Required Collaborator -->
+  <text x="766" y="352" font-size="7" font-weight="700" letter-spacing="0.5" fill="#9cb4d4">ROLE 03</text>
+  <text x="766" y="368" font-size="9.5" font-weight="700" fill="#3d5278">AI as Required Collaborator</text>
+  <text x="766" y="385" font-size="7.5" fill="#5a7390">AI is built into the assignment. Students</text>
+  <text x="766" y="398" font-size="7.5" fill="#5a7390">must make explicit decisions about what</text>
+  <text x="766" y="411" font-size="7.5" fill="#5a7390">to keep, revise, or discard from AI output.</text>
+  <line x1="762" y1="424" x2="1158" y2="424" stroke="#cdd8ef" stroke-width="0.5"/>
+
+  <!-- Role 4: Subject of Critique -->
+  <text x="766" y="444" font-size="7" font-weight="700" letter-spacing="0.5" fill="#9cb4d4">ROLE 04</text>
+  <text x="766" y="460" font-size="9.5" font-weight="700" fill="#3d5278">AI as Subject of Critique</text>
+  <text x="766" y="477" font-size="7.5" fill="#5a7390">Students evaluate, challenge, or fact-check</text>
+  <text x="766" y="490" font-size="7.5" fill="#5a7390">AI-generated content using their disciplinary</text>
+  <text x="766" y="503" font-size="7.5" fill="#5a7390">knowledge — the highest-order engagement.</text>
+  <line x1="762" y1="516" x2="1158" y2="516" stroke="#cdd8ef" stroke-width="0.5"/>
+
+  <!-- Sidebar note -->
+  <text x="766" y="533" font-size="7" fill="#9cb4d4">Framework developed through CFE faculty</text>
+  <text x="766" y="546" font-size="7" fill="#9cb4d4">workshops on AI-integrated course design.</text>
+
+  <!-- ═══ CALLOUT BOXES ═══ -->
+  <rect x="30" y="592" width="348" height="78" rx="8" fill="#ffffff" stroke="#cdd8ef" stroke-width="1.5"/>
+  <rect x="30" y="592" width="4" height="78" rx="2" fill="#2358CF"/>
+  <rect x="40" y="600" width="108" height="16" rx="4" fill="#eef4ff"/>
+  <text x="94" y="612" font-size="7.5" font-weight="700" fill="#2358CF" text-anchor="middle">Required step</text>
+  <text x="40" y="632" font-size="9" font-weight="700" fill="#1a2847">Select a role before generating</text>
+  <text x="40" y="647" font-size="7.5" fill="#5a7390">The role shapes which types appear, how risk</text>
+  <text x="40" y="660" font-size="7.5" fill="#5a7390">is calculated, and what AI notes say on cards</text>
+
+  <rect x="396" y="592" width="408" height="78" rx="8" fill="#ffffff" stroke="#cdd8ef" stroke-width="1.5"/>
+  <rect x="396" y="592" width="4" height="78" rx="2" fill="#2358CF"/>
+  <rect x="406" y="600" width="148" height="16" rx="4" fill="#eef4ff"/>
+  <text x="480" y="612" font-size="7.5" font-weight="700" fill="#2358CF" text-anchor="middle">Forbidden Tool distinction</text>
+  <text x="406" y="632" font-size="9" font-weight="700" fill="#1a2847">Role 01 only surfaces live formats</text>
+  <text x="406" y="647" font-size="7.5" fill="#5a7390">Oral exams, presentations, and case simulations —</text>
+  <text x="406" y="660" font-size="7.5" fill="#5a7390">formats where AI assistance is impossible to rely on</text>
+
+  <rect x="822" y="592" width="348" height="78" rx="8" fill="#ffffff" stroke="#2358CF" stroke-width="1.5"/>
+  <rect x="822" y="592" width="4" height="78" rx="2" fill="#2358CF"/>
+  <rect x="832" y="600" width="108" height="16" rx="4" fill="#eef4ff"/>
+  <text x="886" y="612" font-size="7.5" font-weight="700" fill="#2358CF" text-anchor="middle">CFE framework</text>
+  <text x="832" y="632" font-size="9" font-weight="700" fill="#1a2847">Developed through faculty workshops</text>
+  <text x="832" y="647" font-size="7.5" fill="#5a7390">The Four Roles framework emerged from CFE</text>
+  <text x="832" y="660" font-size="7.5" fill="#5a7390">workshops on AI-integrated course design at AU</text>
+
+  <!-- Footer -->
+  <rect x="0" y="698" width="1200" height="22" fill="#ffffff"/>
+  <line x1="0" y1="698" x2="1200" y2="698" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="60" y="714" font-size="9.5" fill="#5a7390">The selected role determines every element of the output — from assessment types to scaffolding notes to AI guidance</text>
+</svg>

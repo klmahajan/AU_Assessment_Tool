@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="'Montserrat', system-ui, sans-serif">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap');</style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="720" fill="#f5f7fc"/>
+  <rect x="0" y="0" width="6" height="720" fill="#2358CF"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1200" height="80" fill="#ffffff"/>
+  <rect x="0" y="77" width="1200" height="3" fill="#2358CF"/>
+  <text x="60" y="36" font-size="10" font-weight="800" letter-spacing="2.2" fill="#2358CF">ASSESSMENT DESIGN TOOL</text>
+  <text x="60" y="62" font-size="24" font-weight="800" fill="#1a2847">How the Tool Works</text>
+  <text x="830" y="44" font-size="12" fill="#3d5278">From a learning outcome and course context</text>
+  <text x="830" y="62" font-size="12" fill="#3d5278">to tailored assessment ideas in one click</text>
+  <rect x="1084" y="22" width="80" height="32" rx="6" fill="#eef4ff"/>
+  <text x="1124" y="43" font-size="10" font-weight="700" letter-spacing="1.4" fill="#2358CF" text-anchor="middle">AU CFE</text>
+
+  <!-- App shadow -->
+  <rect x="33" y="91" width="1140" height="490" rx="9" fill="#cdd8ef"/>
+  <!-- App frame -->
+  <rect x="30" y="88" width="1140" height="490" rx="9" fill="#ffffff" stroke="#cdd8ef" stroke-width="1"/>
+  <!-- Title bar -->
+  <rect x="30" y="88" width="1140" height="32" rx="9" fill="#1a2847"/>
+  <rect x="30" y="104" width="1140" height="16" fill="#1a2847"/>
+  <circle cx="54" cy="104" r="5" fill="#dc2626" opacity="0.7"/>
+  <circle cx="70" cy="104" r="5" fill="#e67e22" opacity="0.7"/>
+  <circle cx="86" cy="104" r="5" fill="#16a34a" opacity="0.7"/>
+  <text x="600" y="110" font-size="9.5" font-weight="600" fill="rgba(255,255,255,0.7)" text-anchor="middle">Assessment Design Tool — Center for Faculty Excellence · American University</text>
+
+  <!-- Board background -->
+  <rect x="30" y="120" width="1140" height="458" fill="#eef2fb"/>
+
+  <!-- ═══ COLUMN 1: ENTER CONTEXT ═══ -->
+  <rect x="44" y="128" width="330" height="442" rx="8" fill="#ffffff" stroke="#cdd8ef" stroke-width="1"/>
+  <!-- Top bar -->
+  <rect x="44" y="128" width="330" height="36" rx="8" fill="#2358CF"/>
+  <rect x="44" y="148" width="330" height="16" fill="#2358CF"/>
+  <text x="209" y="152" font-size="7.5" font-weight="800" letter-spacing="1.5" fill="rgba(255,255,255,0.8)" text-anchor="middle">STEP 01</text>
+  <!-- Title below bar -->
+  <text x="209" y="182" font-size="13" font-weight="800" fill="#1a2847" text-anchor="middle">Enter Your Context</text>
+  <line x1="64" y1="192" x2="354" y2="192" stroke="#eef2fb" stroke-width="1"/>
+
+  <!-- School -->
+  <text x="64" y="210" font-size="7" font-weight="700" fill="#5a7390">AU SCHOOL</text>
+  <rect x="64" y="214" width="290" height="24" rx="4" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="74" y="231" font-size="8" fill="#1a2847">School of Public Affairs (SPA)</text>
+
+  <!-- Program -->
+  <text x="64" y="252" font-size="7" font-weight="700" fill="#5a7390">PROGRAM / MAJOR</text>
+  <rect x="64" y="256" width="290" height="24" rx="4" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="74" y="273" font-size="8" fill="#1a2847">Public Policy BA</text>
+
+  <!-- Learning outcome -->
+  <text x="64" y="295" font-size="7" font-weight="700" fill="#2358CF">YOUR LEARNING OUTCOME</text>
+  <rect x="64" y="299" width="290" height="62" rx="4" fill="#f5f7fc" stroke="#2358CF" stroke-width="1.5"/>
+  <text x="74" y="317" font-size="7.5" fill="#3d5278">By the end of this course, students</text>
+  <text x="74" y="331" font-size="7.5" fill="#3d5278">will be able to analyze competing</text>
+  <text x="74" y="345" font-size="7.5" fill="#3d5278">policy frameworks using evidence...</text>
+
+  <!-- Bloom's + Level -->
+  <text x="64" y="378" font-size="7" font-weight="700" fill="#5a7390">BLOOM'S LEVEL</text>
+  <rect x="64" y="382" width="138" height="24" rx="4" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="74" y="399" font-size="8" fill="#1a2847">Analyze</text>
+
+  <text x="216" y="378" font-size="7" font-weight="700" fill="#5a7390">COURSE LEVEL</text>
+  <rect x="216" y="382" width="138" height="24" rx="4" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="226" y="399" font-size="8" fill="#1a2847">Upper-div. UG</text>
+
+  <!-- Modality -->
+  <text x="64" y="420" font-size="7" font-weight="700" fill="#5a7390">COURSE MODALITY</text>
+  <rect x="64" y="424" width="290" height="24" rx="4" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="74" y="441" font-size="8" fill="#1a2847">In-person</text>
+
+  <!-- Auto-detect note -->
+  <rect x="64" y="462" width="290" height="52" rx="5" fill="#eef4ff"/>
+  <text x="74" y="478" font-size="7" font-weight="700" fill="#2358CF">The tool also auto-detects:</text>
+  <text x="74" y="492" font-size="7" fill="#3d5278">· Action verb (analyze, create, evaluate...)</text>
+  <text x="74" y="506" font-size="7" fill="#3d5278">· Discipline domain (social science, STEM...)</text>
+
+  <!-- ═══ ARROW 1 ═══ -->
+  <line x1="378" y1="349" x2="418" y2="349" stroke="#9cb4d4" stroke-width="2"/>
+  <polygon points="418,344 430,349 418,354" fill="#9cb4d4"/>
+
+  <!-- ═══ COLUMN 2: CHOOSE AI'S ROLE ═══ -->
+  <rect x="432" y="128" width="330" height="442" rx="8" fill="#ffffff" stroke="#cdd8ef" stroke-width="1"/>
+  <!-- Top bar -->
+  <rect x="432" y="128" width="330" height="36" rx="8" fill="#1a45a8"/>
+  <rect x="432" y="148" width="330" height="16" fill="#1a45a8"/>
+  <text x="597" y="152" font-size="7.5" font-weight="800" letter-spacing="1.5" fill="rgba(255,255,255,0.8)" text-anchor="middle">STEP 02</text>
+  <text x="597" y="182" font-size="13" font-weight="800" fill="#1a2847" text-anchor="middle">Choose AI's Role</text>
+  <line x1="452" y1="192" x2="742" y2="192" stroke="#eef2fb" stroke-width="1"/>
+
+  <!-- Role cards 2x2 grid -->
+  <!-- Card 1: Forbidden Tool -->
+  <rect x="452" y="202" width="144" height="110" rx="6" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="524" y="220" font-size="6.5" font-weight="800" letter-spacing="0.5" fill="#5a7390" text-anchor="middle">ROLE 01</text>
+  <text x="524" y="238" font-size="9" font-weight="700" fill="#1a2847" text-anchor="middle">Forbidden Tool</text>
+  <line x1="464" y1="246" x2="584" y2="246" stroke="#eef2fb" stroke-width="1"/>
+  <text x="524" y="261" font-size="7" fill="#5a7390" text-anchor="middle">AI not permitted.</text>
+  <text x="524" y="274" font-size="7" fill="#5a7390" text-anchor="middle">Design makes the</text>
+  <text x="524" y="287" font-size="7" fill="#5a7390" text-anchor="middle">prohibition meaningful</text>
+  <text x="524" y="302" font-size="7" fill="#5a7390" text-anchor="middle">↑ prefers live formats</text>
+
+  <!-- Card 2: Transparent Partner (SELECTED) -->
+  <rect x="606" y="202" width="144" height="110" rx="6" fill="#eef4ff" stroke="#2358CF" stroke-width="1.5"/>
+  <text x="678" y="220" font-size="6.5" font-weight="800" letter-spacing="0.5" fill="#2358CF" text-anchor="middle">ROLE 02</text>
+  <text x="678" y="238" font-size="9" font-weight="700" fill="#1a2847" text-anchor="middle">Transparent Partner</text>
+  <line x1="618" y1="246" x2="738" y2="246" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="678" y="261" font-size="7" fill="#2358CF" text-anchor="middle">AI allowed with</text>
+  <text x="678" y="274" font-size="7" fill="#2358CF" text-anchor="middle">documentation.</text>
+  <text x="678" y="287" font-size="7" fill="#2358CF" text-anchor="middle">Students cite and</text>
+  <text x="678" y="300" font-size="7" fill="#2358CF" text-anchor="middle">explain AI use</text>
+
+  <!-- Card 3: Required Collaborator -->
+  <rect x="452" y="322" width="144" height="110" rx="6" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="524" y="340" font-size="6.5" font-weight="800" letter-spacing="0.5" fill="#5a7390" text-anchor="middle">ROLE 03</text>
+  <text x="524" y="358" font-size="9" font-weight="700" fill="#1a2847" text-anchor="middle">Req. Collaborator</text>
+  <line x1="464" y1="366" x2="584" y2="366" stroke="#eef2fb" stroke-width="1"/>
+  <text x="524" y="381" font-size="7" fill="#5a7390" text-anchor="middle">AI use is</text>
+  <text x="524" y="394" font-size="7" fill="#5a7390" text-anchor="middle">mandated as part</text>
+  <text x="524" y="407" font-size="7" fill="#5a7390" text-anchor="middle">of the workflow</text>
+
+  <!-- Card 4: Subject of Critique -->
+  <rect x="606" y="322" width="144" height="110" rx="6" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="678" y="340" font-size="6.5" font-weight="800" letter-spacing="0.5" fill="#5a7390" text-anchor="middle">ROLE 04</text>
+  <text x="678" y="358" font-size="9" font-weight="700" fill="#1a2847" text-anchor="middle">Subject of Critique</text>
+  <line x1="618" y1="366" x2="738" y2="366" stroke="#eef2fb" stroke-width="1"/>
+  <text x="678" y="381" font-size="7" fill="#5a7390" text-anchor="middle">Students evaluate,</text>
+  <text x="678" y="394" font-size="7" fill="#5a7390" text-anchor="middle">challenge, or fix</text>
+  <text x="678" y="407" font-size="7" fill="#5a7390" text-anchor="middle">AI-generated output</text>
+
+  <!-- Generate button -->
+  <rect x="452" y="446" width="308" height="36" rx="7" fill="#2358CF"/>
+  <text x="606" y="469" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">GENERATE ASSESSMENT IDEAS →</text>
+
+  <!-- Note -->
+  <text x="597" y="498" font-size="7.5" fill="#5a7390" text-anchor="middle">Each role shapes which assessment types</text>
+  <text x="597" y="511" font-size="7.5" fill="#5a7390" text-anchor="middle">are recommended and how risk is calculated</text>
+
+  <!-- ═══ ARROW 2 ═══ -->
+  <line x1="766" y1="349" x2="806" y2="349" stroke="#9cb4d4" stroke-width="2"/>
+  <polygon points="806,344 818,349 806,354" fill="#9cb4d4"/>
+
+  <!-- ═══ COLUMN 3: YOUR OUTPUT ═══ -->
+  <rect x="820" y="128" width="335" height="442" rx="8" fill="#ffffff" stroke="#cdd8ef" stroke-width="1"/>
+  <!-- Top bar -->
+  <rect x="820" y="128" width="335" height="36" rx="8" fill="#2358CF"/>
+  <rect x="820" y="148" width="335" height="16" fill="#2358CF"/>
+  <text x="987" y="152" font-size="7.5" font-weight="800" letter-spacing="1.5" fill="rgba(255,255,255,0.8)" text-anchor="middle">STEP 03</text>
+  <text x="987" y="182" font-size="13" font-weight="800" fill="#1a2847" text-anchor="middle">Your Output</text>
+  <line x1="840" y1="192" x2="1135" y2="192" stroke="#eef2fb" stroke-width="1"/>
+
+  <!-- Mini card 1 -->
+  <rect x="840" y="200" width="295" height="88" rx="6" fill="#f8fbff" stroke="#cdd8ef" stroke-width="1"/>
+  <rect x="840" y="200" width="4" height="88" rx="2" fill="#2358CF"/>
+  <text x="853" y="215" font-size="6.5" font-weight="800" letter-spacing="0.5" fill="#2358CF">CASE SIMULATION</text>
+  <text x="853" y="231" font-size="9.5" font-weight="700" fill="#1a2847">Case Simulation</text>
+  <rect x="853" y="236" width="58" height="13" rx="3" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="882" y="246" font-size="6.5" fill="#3d5278" text-anchor="middle">High stakes</text>
+  <rect x="919" y="236" width="72" height="13" rx="3" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="955" y="246" font-size="6.5" fill="#3d5278" text-anchor="middle">Weight: 15–25%</text>
+  <text x="853" y="261" font-size="7" fill="#5a7390">Students engage with a realistic policy</text>
+  <text x="853" y="273" font-size="7" fill="#5a7390">scenario requiring them to analyze...</text>
+  <rect x="853" y="278" width="66" height="12" rx="3" fill="#d6f5d6"/>
+  <text x="886" y="288" font-size="6.5" font-weight="700" fill="#1a5c20" text-anchor="middle">AI misuse: low</text>
+
+  <!-- Mini card 2 -->
+  <rect x="840" y="298" width="295" height="88" rx="6" fill="#f8fbff" stroke="#cdd8ef" stroke-width="1"/>
+  <rect x="840" y="298" width="4" height="88" rx="2" fill="#2358CF"/>
+  <text x="853" y="313" font-size="6.5" font-weight="800" letter-spacing="0.5" fill="#2358CF">POLICY BRIEF</text>
+  <text x="853" y="329" font-size="9.5" font-weight="700" fill="#1a2847">Policy Brief</text>
+  <rect x="853" y="334" width="58" height="13" rx="3" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="882" y="344" font-size="6.5" fill="#3d5278" text-anchor="middle">High stakes</text>
+  <rect x="919" y="334" width="72" height="13" rx="3" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="955" y="344" font-size="6.5" fill="#3d5278" text-anchor="middle">Weight: 15–25%</text>
+  <text x="853" y="359" font-size="7" fill="#5a7390">Students produce a professional memo</text>
+  <text x="853" y="371" font-size="7" fill="#5a7390">addressed to a named audience...</text>
+  <rect x="853" y="376" width="76" height="12" rx="3" fill="#fff4cc"/>
+  <text x="891" y="386" font-size="6.5" font-weight="700" fill="#7a5200" text-anchor="middle">AI misuse: medium</text>
+
+  <!-- More cards indicator -->
+  <text x="987" y="404" font-size="7.5" fill="#9cb4d4" text-anchor="middle">+ 2 more assessment ideas ···</text>
+
+  <!-- Spark questions strip -->
+  <rect x="840" y="416" width="295" height="46" rx="5" fill="#f5f7fc" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="853" y="432" font-size="7" font-weight="800" letter-spacing="0.5" fill="#2358CF">SPARK QUESTIONS</text>
+  <text x="853" y="447" font-size="7" fill="#5a7390">Questions to push your design thinking</text>
+  <text x="853" y="459" font-size="7" fill="#5a7390">beyond the suggestions above</text>
+
+  <!-- Prompt generator strip -->
+  <rect x="840" y="472" width="295" height="46" rx="5" fill="#eef4ff" stroke="#2358CF" stroke-width="1"/>
+  <text x="853" y="488" font-size="7" font-weight="800" letter-spacing="0.5" fill="#2358CF">PROMPT GENERATOR</text>
+  <text x="853" y="503" font-size="7" fill="#3d5278">Ready-made prompt for Claude.ai,</text>
+  <text x="853" y="515" font-size="7" fill="#3d5278">ChatGPT, or Gemini — copy and paste</text>
+
+  <!-- ═══ CALLOUT BOXES ═══ -->
+  <rect x="30" y="592" width="348" height="78" rx="8" fill="#ffffff" stroke="#cdd8ef" stroke-width="1.5"/>
+  <rect x="30" y="592" width="4" height="78" rx="2" fill="#2358CF"/>
+  <rect x="40" y="600" width="118" height="16" rx="4" fill="#eef4ff"/>
+  <text x="99" y="612" font-size="7.5" font-weight="700" fill="#2358CF" text-anchor="middle">Outcome analysis</text>
+  <text x="40" y="632" font-size="9" font-weight="700" fill="#1a2847">The tool reads your learning outcome</text>
+  <text x="40" y="647" font-size="7.5" fill="#5a7390">Detects action verb, discipline domain, and subject</text>
+  <text x="40" y="660" font-size="7.5" fill="#5a7390">signals to tailor every suggestion to your context</text>
+
+  <rect x="396" y="592" width="408" height="78" rx="8" fill="#ffffff" stroke="#cdd8ef" stroke-width="1.5"/>
+  <rect x="396" y="592" width="4" height="78" rx="2" fill="#2358CF"/>
+  <rect x="406" y="600" width="138" height="16" rx="4" fill="#eef4ff"/>
+  <text x="475" y="612" font-size="7.5" font-weight="700" fill="#2358CF" text-anchor="middle">Role-matched suggestions</text>
+  <text x="406" y="632" font-size="9" font-weight="700" fill="#1a2847">Four AI roles produce different assessment types</text>
+  <text x="406" y="647" font-size="7.5" fill="#5a7390">Forbidden Tool surfaces live formats only; Transparent Partner</text>
+  <text x="406" y="660" font-size="7.5" fill="#5a7390">emphasizes documentation — each role has its own logic</text>
+
+  <rect x="822" y="592" width="348" height="78" rx="8" fill="#ffffff" stroke="#2358CF" stroke-width="1.5"/>
+  <rect x="822" y="592" width="4" height="78" rx="2" fill="#2358CF"/>
+  <rect x="832" y="600" width="118" height="16" rx="4" fill="#eef4ff"/>
+  <text x="891" y="612" font-size="7.5" font-weight="700" fill="#2358CF" text-anchor="middle">Ready-made resources</text>
+  <text x="832" y="632" font-size="9" font-weight="700" fill="#1a2847">Cards, spark questions, and a prompt</text>
+  <text x="832" y="647" font-size="7.5" fill="#5a7390">Download as PDF, copy individual cards, or paste</text>
+  <text x="832" y="660" font-size="7.5" fill="#5a7390">the generated prompt into any free AI tool</text>
+
+  <!-- Footer -->
+  <rect x="0" y="698" width="1200" height="22" fill="#ffffff"/>
+  <line x1="0" y1="698" x2="1200" y2="698" stroke="#cdd8ef" stroke-width="1"/>
+  <text x="60" y="714" font-size="9.5" fill="#5a7390">Enter a learning outcome, choose AI's role, and generate — the tool tailors everything to your course context</text>
+</svg>
