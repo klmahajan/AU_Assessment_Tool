@@ -382,6 +382,7 @@
       letter-spacing: .04em;
     }
     .copy-card-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .card-hidden { display: none; }
 
     /* ── SPARK SECTION ───────────────────────────────────────── */
     .spark-section {
@@ -445,6 +446,81 @@
       max-height: 300px; overflow-y: auto;
       margin-bottom: .9rem;
     }
+
+    /* ── DESIGN ADD-ONS SECTION ─────────────────────────────────── */
+    .addon-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .addon-section h3 {
+      font-size: .63rem; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .3rem;
+    }
+    .addon-intro {
+      font-size: .82rem; color: var(--text-secondary);
+      line-height: 1.7; margin-bottom: 1.1rem;
+    }
+    .addon-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: .85rem;
+    }
+    .addon-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 1rem 1.1rem;
+      position: relative;
+      display: flex; flex-direction: column; gap: .45rem;
+    }
+    .addon-tag {
+      font-size: .58rem; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .addon-title {
+      font-size: .88rem; font-weight: 700;
+      color: var(--text-primary);
+    }
+    .addon-desc {
+      font-size: .77rem; color: var(--text-secondary);
+      line-height: 1.65; flex: 1;
+    }
+    .addon-copy-btn {
+      align-self: flex-start;
+      margin-top: .25rem;
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: .18rem .55rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .65rem; font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer; transition: border-color .2s, color .2s;
+      letter-spacing: .04em;
+    }
+    .addon-copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── SHOW MORE BUTTON ────────────────────────────────────────── */
+    .show-more-wrap {
+      text-align: center; margin-bottom: 1.75rem; margin-top: -.5rem;
+    }
+    .show-more-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: .55rem 1.4rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .74rem; font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer; transition: border-color .2s, color .2s;
+      letter-spacing: .05em;
+    }
+    .show-more-btn:hover { border-color: var(--accent); color: var(--accent); }
 
     /* ── NEXT STEPS SECTION ──────────────────────────────────── */
     .next-steps {
@@ -757,6 +833,18 @@
     <!-- Cards -->
     <div class="cards-grid" id="cardsGrid"></div>
 
+    <!-- Show More button -->
+    <div class="show-more-wrap" id="showMoreWrap" style="display:none">
+      <button class="show-more-btn" id="showMoreBtn" onclick="toggleShowMore()">Show More Suggestions ↓</button>
+    </div>
+
+    <!-- Design Add-Ons -->
+    <div class="addon-section">
+      <h3>Design Add-Ons</h3>
+      <p class="addon-intro">These are not standalone assessment types — they are modifications, rubric additions, and grading policy tweaks that strengthen any of the suggestions above. Add one or more to close the most common AI-use loopholes in your design.</p>
+      <div class="addon-grid" id="addonsGrid"></div>
+    </div>
+
     <!-- Spark questions -->
     <div class="spark-section">
       <h3>Want to Think Beyond These Suggestions?</h3>
@@ -807,38 +895,72 @@ const AU_PROGRAMS = {
   "Kogod School of Business (KSB)": ["Accounting BS","Business Administration BS","Finance BS","Information Technology BS","Management BS","Marketing BS","Business Analytics MS","Business and Entertainment BA","Real Estate MS","Taxation MS"],
   "School of Communication (SOC)": ["Communication Studies BA","Film & Media Arts BA","Game Design BA","Journalism BA","Public Communication BA","Public Relations & Strategic Communication BA","Strategic Communication MA"],
   "School of Education (SOE)": ["Early Childhood Education BS","Education Policy & Leadership MA","Elementary Education BA","Secondary Education BA","Special Education BA","Teaching: Elementary Education MAT","Teaching: Secondary Education MAT"],
-  "School of International Service (SIS)": ["Global Environmental Policy MS","International Peace and Conflict Resolution MA","International Relations MA","International Studies BA","U.S. Foreign Policy and National Security MS"],
+  "School of International Service (SIS)": [
+    "International Studies BA",
+    "Development Management MA",
+    "Ethics, Peace, and Human Rights MA",
+    "Global Environmental Policy MA",
+    "Global Governance, Politics, and Security MA",
+    "Global Governance, Politics, and Security: Quantitative Economic Methods MA",
+    "Intercultural and International Communication MA",
+    "International Affairs Policy and Analysis MA",
+    "International Development MA",
+    "International Peace and Conflict Resolution MA",
+    "International Relations (online) MA",
+    "Natural Resources and Sustainable Development MA",
+    "United States Foreign Policy and National Security MA",
+    "International Service — Executive Track MIS",
+    "International Service — International Studies Track MIS",
+    "International Relations and Business (online, with Kogod) MS",
+    "International Relations PhD"
+  ],
   "School of Public Affairs (SPA)": ["Communications, Legal Institutions, Economics & Government BA","Justice, Law & Criminology BA","Political Science BA","Public Administration MPA","Public Policy BA","Public Policy MPP"],
   "Washington College of Law (WCL)": ["Juris Doctor (JD)","Law & Government LLM","LLM International Legal Studies","SJD"]
 };
 
 const BLOOM_TO_TYPES = {
-  remember:   ["quiz","open_exam","participation"],
-  understand: ["quiz","essay","discussion","participation","reflection"],
-  apply:      ["project_individual","case_simulation","lab_practical","reflection","presentation"],
-  analyze:    ["case_simulation","essay","project_individual","presentation","annotated_bibliography","reflection"],
-  evaluate:   ["project_individual","project_group","oral_exam","presentation","peer_review","policy_brief","reflection"],
-  create:     ["project_individual","project_group","portfolio","case_simulation","presentation","creative_artifact","reflection"]
+  remember:   ["quiz","open_exam","participation","hallucination_hunt","blind_syllabus"],
+  understand: ["quiz","essay","discussion","participation","reflection","hallucination_hunt","citation_autopsy","in_class_writing"],
+  apply:      ["project_individual","case_simulation","lab_practical","reflection","presentation","concept_integration_map","staged_writing","in_class_writing","raw_data_exam","ai_first_draft","prompt_engineering_log"],
+  analyze:    ["case_simulation","essay","project_individual","presentation","annotated_bibliography","reflection","hallucination_hunt","bait_switch_source","ai_output_deconstruction","citation_autopsy","version_history_audit","dataset_interrogation","concept_integration_map","raw_data_exam","viva_voce","blind_syllabus"],
+  evaluate:   ["project_individual","project_group","oral_exam","presentation","peer_review","policy_brief","reflection","hallucination_hunt","bait_switch_source","ai_output_deconstruction","citation_autopsy","version_history_audit","dataset_interrogation","concept_integration_map","ai_first_draft","prompt_engineering_log","proctored_concept_defense","viva_voce"],
+  create:     ["project_individual","project_group","portfolio","case_simulation","presentation","creative_artifact","reflection","staged_writing","version_history_audit","ai_first_draft","prompt_engineering_log"]
 };
 
 const AI_RISK_BASE = {
-  essay:                { level:"high",   isTakeHome:true,  personalized:false, hasProcess:false, hasInClass:false },
-  quiz:                 { level:"medium", isTakeHome:false, personalized:false, hasProcess:false, hasInClass:true  },
-  open_exam:            { level:"medium", isTakeHome:false, personalized:false, hasProcess:false, hasInClass:true  },
-  discussion:           { level:"low",    isTakeHome:false, personalized:true,  hasProcess:false, hasInClass:true  },
-  participation:        { level:"low",    isTakeHome:false, personalized:true,  hasProcess:false, hasInClass:true  },
-  project_individual:   { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
-  project_group:        { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
-  presentation:         { level:"low",    isTakeHome:false, personalized:true,  hasProcess:true,  hasInClass:true  },
-  oral_exam:            { level:"low",    isTakeHome:false, personalized:true,  hasProcess:false, hasInClass:true  },
-  portfolio:            { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
-  lab_practical:        { level:"low",    isTakeHome:false, personalized:true,  hasProcess:true,  hasInClass:true  },
-  case_simulation:      { level:"low",    isTakeHome:false, personalized:true,  hasProcess:true,  hasInClass:true  },
-  peer_review:          { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
-  reflection:           { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
-  annotated_bibliography:{ level:"high",  isTakeHome:true,  personalized:false, hasProcess:false, hasInClass:false },
-  policy_brief:         { level:"high",   isTakeHome:true,  personalized:true,  hasProcess:false, hasInClass:false },
-  creative_artifact:    { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false }
+  essay:                  { level:"high",   isTakeHome:true,  personalized:false, hasProcess:false, hasInClass:false },
+  quiz:                   { level:"medium", isTakeHome:false, personalized:false, hasProcess:false, hasInClass:true  },
+  open_exam:              { level:"medium", isTakeHome:false, personalized:false, hasProcess:false, hasInClass:true  },
+  discussion:             { level:"low",    isTakeHome:false, personalized:true,  hasProcess:false, hasInClass:true  },
+  participation:          { level:"low",    isTakeHome:false, personalized:true,  hasProcess:false, hasInClass:true  },
+  project_individual:     { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  project_group:          { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  presentation:           { level:"low",    isTakeHome:false, personalized:true,  hasProcess:true,  hasInClass:true  },
+  oral_exam:              { level:"low",    isTakeHome:false, personalized:true,  hasProcess:false, hasInClass:true  },
+  portfolio:              { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  lab_practical:          { level:"low",    isTakeHome:false, personalized:true,  hasProcess:true,  hasInClass:true  },
+  case_simulation:        { level:"low",    isTakeHome:false, personalized:true,  hasProcess:true,  hasInClass:true  },
+  peer_review:            { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  reflection:             { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  annotated_bibliography: { level:"high",   isTakeHome:true,  personalized:false, hasProcess:false, hasInClass:false },
+  policy_brief:           { level:"high",   isTakeHome:true,  personalized:true,  hasProcess:false, hasInClass:false },
+  creative_artifact:      { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  // ── New types from SIS Workshop ──
+  hallucination_hunt:     { level:"low",    isTakeHome:false, personalized:true,  hasProcess:true,  hasInClass:true  },
+  bait_switch_source:     { level:"low",    isTakeHome:false, personalized:false, hasProcess:true,  hasInClass:true  },
+  ai_output_deconstruction:{ level:"low",   isTakeHome:false, personalized:true,  hasProcess:true,  hasInClass:true  },
+  citation_autopsy:       { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  staged_writing:         { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:true  },
+  in_class_writing:       { level:"low",    isTakeHome:false, personalized:true,  hasProcess:false, hasInClass:true  },
+  viva_voce:              { level:"low",    isTakeHome:false, personalized:true,  hasProcess:false, hasInClass:true  },
+  blind_syllabus:         { level:"low",    isTakeHome:false, personalized:false, hasProcess:false, hasInClass:true  },
+  proctored_concept_defense:{ level:"low",  isTakeHome:false, personalized:true,  hasProcess:false, hasInClass:true  },
+  raw_data_exam:          { level:"low",    isTakeHome:false, personalized:false, hasProcess:true,  hasInClass:true  },
+  version_history_audit:  { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  dataset_interrogation:  { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  concept_integration_map:{ level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  ai_first_draft:         { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false },
+  prompt_engineering_log: { level:"medium", isTakeHome:true,  personalized:true,  hasProcess:true,  hasInClass:false }
 };
 
 const TYPE_LABELS = {
@@ -847,7 +969,23 @@ const TYPE_LABELS = {
   project_group:"Group Project",presentation:"Presentation",oral_exam:"Oral Exam",
   portfolio:"Portfolio",lab_practical:"Lab / Practical Task",case_simulation:"Case Simulation",
   peer_review:"Peer Review",reflection:"Reflection",annotated_bibliography:"Annotated Bibliography",
-  policy_brief:"Policy Brief",creative_artifact:"Creative Artifact"
+  policy_brief:"Policy Brief",creative_artifact:"Creative Artifact",
+  // New types
+  hallucination_hunt:"Hallucination Hunt",
+  bait_switch_source:"Bait-and-Switch Source Check",
+  ai_output_deconstruction:"AI Output Deconstruction",
+  citation_autopsy:"Citation Autopsy",
+  staged_writing:"Staged Writing Process",
+  in_class_writing:"In-Class Localized Writing",
+  viva_voce:"Viva Voce (Flash Defense)",
+  blind_syllabus:"Blind Syllabus Challenge",
+  proctored_concept_defense:"Proctored Concept Defense",
+  raw_data_exam:"Raw Data Wrangling Exam",
+  version_history_audit:"Version History Audit",
+  dataset_interrogation:"Dataset Interrogation",
+  concept_integration_map:"Concept Integration Map",
+  ai_first_draft:"AI First Draft Revision",
+  prompt_engineering_log:"Prompt Engineering Log"
 };
 
 /* ════════════════════════════════════════════════════════════════
@@ -912,7 +1050,11 @@ function analyzeOutcome(text) {
    TYPE SELECTION — deterministic scoring, Forbidden Tool aware
 ════════════════════════════════════════════════════════════════ */
 // All types that are inherently live/in-class (appropriate for Forbidden Tool)
-const LIVE_TYPES = new Set(["oral_exam","presentation","lab_practical","case_simulation","open_exam","discussion","participation","quiz"]);
+const LIVE_TYPES = new Set([
+  "oral_exam","presentation","lab_practical","case_simulation","open_exam","discussion","participation","quiz",
+  "in_class_writing","viva_voce","blind_syllabus","proctored_concept_defense","raw_data_exam",
+  "hallucination_hunt","bait_switch_source","ai_output_deconstruction"
+]);
 
 function pickTypes(bloom, aiRole, analysis, modality) {
   // ── FORBIDDEN TOOL: only surface live/in-class assessments ──
@@ -930,9 +1072,9 @@ function pickTypes(bloom, aiRole, analysis, modality) {
 
   // Role boosting
   const roleBoost = {
-    transparent: { reflection:3, portfolio:2, peer_review:2, annotated_bibliography:1 },
-    collaborator: { case_simulation:3, project_individual:3, project_group:2 },
-    critique:     { essay:2, presentation:2, oral_exam:2, annotated_bibliography:2, reflection:2 }
+    transparent: { reflection:3, portfolio:2, peer_review:2, annotated_bibliography:1, version_history_audit:4, dataset_interrogation:3, concept_integration_map:3 },
+    collaborator: { case_simulation:3, project_individual:3, project_group:2, ai_first_draft:4, prompt_engineering_log:4 },
+    critique:     { essay:2, presentation:2, oral_exam:2, annotated_bibliography:2, reflection:2, hallucination_hunt:5, bait_switch_source:4, ai_output_deconstruction:4, citation_autopsy:4 }
   };
   const rb = roleBoost[aiRole] || {};
   Object.entries(rb).forEach(([t, v]) => { scores[t] = (scores[t]||0) + v; });
@@ -972,49 +1114,49 @@ function pickTypes(bloom, aiRole, analysis, modality) {
     ["oral_exam","lab_practical","participation","case_simulation"].forEach(t => { scores[t] = (scores[t]||0) - 2; });
   }
 
-  // Rank and pick top 4, ensuring type variety
+  // Rank and pick top 8 (first 4 shown immediately; 5–8 revealed via "Show More")
   const ranked = ALL_TYPES
     .filter(t => AI_RISK_BASE[t] && (scores[t]||0) > 0)
     .sort((a,b) => (scores[b]||0) - (scores[a]||0));
 
   const result = [];
   for (const t of ranked) {
-    if (result.length >= 4) break;
+    if (result.length >= 8) break;
     result.push(t);
   }
 
   // Fallback if not enough
-  if (result.length < 3) {
+  if (result.length < 4) {
     for (const t of bloomCandidates) {
-      if (!result.includes(t) && AI_RISK_BASE[t]) { result.push(t); if (result.length >= 4) break; }
+      if (!result.includes(t) && AI_RISK_BASE[t]) { result.push(t); if (result.length >= 8) break; }
     }
   }
 
-  return result.slice(0, 4);
+  return result.slice(0, 8);
 }
 
 function pickForbiddenTypes(bloom, analysis, modality) {
-  // Bloom-appropriate live assessment types only
+  // Bloom-appropriate live assessment types only (including new types)
   const bloomLive = {
-    remember:   ["quiz","open_exam","participation","discussion"],
-    understand: ["discussion","open_exam","quiz","participation","oral_exam"],
-    apply:      ["lab_practical","case_simulation","presentation","oral_exam","open_exam"],
-    analyze:    ["oral_exam","case_simulation","presentation","discussion","open_exam"],
-    evaluate:   ["oral_exam","presentation","case_simulation","discussion"],
-    create:     ["presentation","lab_practical","oral_exam","case_simulation"]
+    remember:   ["quiz","open_exam","participation","discussion","blind_syllabus","in_class_writing"],
+    understand: ["discussion","open_exam","quiz","participation","oral_exam","in_class_writing","blind_syllabus","proctored_concept_defense"],
+    apply:      ["lab_practical","case_simulation","presentation","oral_exam","open_exam","in_class_writing","raw_data_exam","viva_voce","staged_writing"],
+    analyze:    ["oral_exam","case_simulation","presentation","discussion","open_exam","viva_voce","blind_syllabus","raw_data_exam","in_class_writing","proctored_concept_defense"],
+    evaluate:   ["oral_exam","presentation","case_simulation","discussion","viva_voce","proctored_concept_defense","blind_syllabus","in_class_writing"],
+    create:     ["presentation","lab_practical","oral_exam","case_simulation","staged_writing","viva_voce","in_class_writing"]
   };
 
-  const candidates = bloomLive[bloom] || ["oral_exam","presentation","case_simulation","discussion"];
+  const candidates = bloomLive[bloom] || ["oral_exam","presentation","case_simulation","discussion","viva_voce"];
 
   // Domain-specific preference within live types
   const domainPref = {
-    stem:           ["lab_practical","case_simulation","oral_exam","presentation"],
-    business:       ["case_simulation","presentation","oral_exam","discussion"],
-    socialScience:  ["oral_exam","presentation","case_simulation","discussion"],
-    communication:  ["presentation","discussion","oral_exam","case_simulation"],
-    artsHumanities: ["oral_exam","presentation","discussion","case_simulation"],
-    law:            ["oral_exam","case_simulation","presentation","discussion"],
-    education:      ["oral_exam","discussion","presentation","case_simulation"]
+    stem:           ["lab_practical","raw_data_exam","case_simulation","oral_exam","presentation"],
+    business:       ["case_simulation","presentation","oral_exam","discussion","viva_voce"],
+    socialScience:  ["oral_exam","blind_syllabus","presentation","case_simulation","discussion","viva_voce"],
+    communication:  ["presentation","discussion","oral_exam","case_simulation","in_class_writing"],
+    artsHumanities: ["oral_exam","presentation","discussion","case_simulation","viva_voce"],
+    law:            ["oral_exam","case_simulation","presentation","discussion","proctored_concept_defense"],
+    education:      ["oral_exam","discussion","presentation","case_simulation","proctored_concept_defense"]
   };
   const preferred = domainPref[analysis.primaryDomain] || candidates;
 
@@ -1024,7 +1166,7 @@ function pickForbiddenTypes(bloom, analysis, modality) {
     score: (candidates.includes(t) ? 2 : 0) + (preferred.includes(t) ? 2 : 0) + (LIVE_TYPES.has(t) ? 1 : 0)
   })).sort((a,b) => b.score - a.score);
 
-  return scored.slice(0, 4).map(s => s.type);
+  return scored.slice(0, 8).map(s => s.type);
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -1087,7 +1229,37 @@ function getDescription(type, bloom, outcome, context, analysis) {
 
     policy_brief: `Students produce a professional-style policy brief or recommendations memo addressed to a specific, named audience (a policymaker, organizational leader, community stakeholder). The brief must ${verb} course content to develop a concrete recommendation supported by evidence from multiple sources. Policy briefs reward concision, clarity of argument, and real-world applicability — qualities that require genuine understanding of both the discipline and the context. A brief "pitch" or elevator summary at the beginning forces students to distill their argument to its essential claim.`,
 
-    creative_artifact: `Students produce an original creative artifact — a [short film, visual essay, podcast, designed object, narrative, digital prototype, or other medium appropriate to the discipline] — that demonstrates their ability to ${verb} through creative practice. The artifact should be accompanied by a brief artist's or designer's statement (250–400 words) explaining the key decisions made, how the work engages with the learning outcome, and what the student would do differently with more time or resources. The statement ensures the artifact is read as disciplinary work, not just creative expression.`
+    creative_artifact: `Students produce an original creative artifact — a [short film, visual essay, podcast, designed object, narrative, digital prototype, or other medium appropriate to the discipline] — that demonstrates their ability to ${verb} through creative practice. The artifact should be accompanied by a brief artist's or designer's statement (250–400 words) explaining the key decisions made, how the work engages with the learning outcome, and what the student would do differently with more time or resources. The statement ensures the artifact is read as disciplinary work, not just creative expression.`,
+
+    hallucination_hunt: `Before a major assignment is due, students receive an AI-generated brief on their own course topic — one that contains at least one fabricated statistic, a misattributed study, or a citation to a nonexistent source. Students are given the document with no warning that it contains errors. Their task: identify every claim that cannot be verified against a real, checkable source, and explain what search or lookup they performed to confirm or disprove it. This exercise trains students to treat polished, professional-looking AI output as a prompt to check — not a reason to stop checking. Debrief as a full class to surface the specific rhetorical features that made false claims look credible.`,
+
+    bait_switch_source: `Students receive a short, dense article to read before class alongside a highly polished AI summary of that exact article — one that has been manually altered to include one significant contextual error, such as claiming the author proved a point they actually refuted. Students who only skimmed the summary must find the error; those who read the original have an advantage. The exercise makes visible how a summary can look professional and factual while completely misrepresenting its source. Follow with a class discussion on what features of AI output tend to signal reliability — and what features actively obscure unreliability.`,
+
+    ai_output_deconstruction: `The instructor runs the exact student prompt themselves — asking an AI tool to complete a task equivalent to what students were asked to do — and distributes the AI-generated result to the class. Students annotate the output to find: places where the AI hallucinated connections between ideas, applied a concept superficially or incorrectly, or missed a contradiction between disciplinary theory and practical advice. Students submit their annotated version with a brief written response explaining what genuine disciplinary expertise would have caught that the AI missed. This forces students to do the cognitive work of editing, evaluating, and applying concepts in order to correct a machine.`,
+
+    citation_autopsy: `Students use an AI tool to generate a short literature review with real citations on a course-relevant topic, then open every source cited and complete a three-question audit for each: Did the source actually say what the AI claimed? Was the quote used to support the author's main thesis, or just a passing mention? Did the AI accurately capture the certainty or speculative tone of the original researcher? Students submit both the AI-generated review and their annotated audit. This moves students past checking whether a link works and teaches them to verify the intellectual honesty of an AI tool's citation practice — a transferable skill for any research context.`,
+
+    staged_writing: `A single large writing assignment is broken into multiple mandatory stages, each with its own submission and grade, spread across the semester. Stages might include: a handwritten brainstorm or in-class mind map, an annotated bibliography written from physical library resources, a thesis and outline defended in a small peer review group, and a final draft submitted with a revision memo explaining key changes. Because each stage must be completed and graded before the next begins, students cannot reverse-engineer the process from a polished final product. The multi-stage structure also surfaces genuine thinking and development that a single-submission essay cannot capture.`,
+
+    in_class_writing: `Students write in class, under conditions that remove the opportunity to use external AI tools — not as punishment but as pedagogy. Prompts are designed to be hyper-local: they reference specific class discussions, primary sources introduced that week, a campus event, or an obscure detail from course materials that does not exist in any AI training data. Consider "Sudden Pivot" prompts — a core constraint of the prompt changes live during the writing session, requiring students to adapt on the spot. Blue-Book Blueprints ask students to write the core thesis or major paragraph by hand before any typed drafting begins. The goal is not to police AI use but to build the writing muscles that AI use tends to atrophy.`,
+
+    viva_voce: `A brief live speaking examination — 5 to 10 minutes — in which students summarize their argument or findings without referring to their paper. The Viva Voce operates as a Flash Interview: a two-minute conversation at the instructor's desk where the student explains the core of their work aloud. A "Concept Justification" variant asks students to explain why they chose a specific word, analogy, or structural choice in a given paragraph. Both formats reveal instantly whether a student understands the words on the page. Because students cannot know in advance exactly what they will be asked, the Viva Voce cannot be prepared by AI — genuine comprehension becomes unavoidable.`,
+
+    blind_syllabus: `Students receive a printed copy of the course syllabus with all week titles and reading descriptions blanked out, leaving only the names of core concepts. They are given a policy or disciplinary problem with no computer access. In class, students write a 10-minute justification explaining exactly which two concepts from the syllabus they would use to solve the problem and why. This assessment intercepts AI use before a draft even exists — it tests the exact cognitive skill that AI is most tempted to outsource: identifying which framework is significant and why. A student who has not internalized the course material cannot perform this task through any shortcut.`,
+
+    proctored_concept_defense: `Fifteen percent of the final grade goes to a short video submission or a live flash interview in which the student explains how their understanding of one named concept from the course evolved from the day it was introduced to the day their final assignment was submitted. The student cannot script the response in advance because the specific concept named is revealed at the start of the defense. A student who let AI weave the concepts together will immediately stumble: they have no personal narrative of learning, struggling with, or applying the material. This assessment grades intellectual development, not product quality.`,
+
+    raw_data_exam: `During a proctored, internet-blocked class session, students are provided a raw, messy CSV file or a chaotic table of disciplinary data. Their task: manually isolate the key variables, sketch the visualization by hand on graph paper or a locked-down spreadsheet, and write a three-sentence caption explaining the trend or pattern they found. No automated tools, charting software, or AI assistance is available. This confirms that students can manipulate, interpret, and make decisions about data independently — before they are allowed to use any automated design tool. It also makes visible the cognitive work that data visualization is meant to accomplish.`,
+
+    version_history_audit: `Students submit their written work using a cloud-based platform — Google Docs or Microsoft Word 365 — and share editing access with the instructor or submit a version history export. The submission is treated as a verifiable timeline: did this document grow word by word over days, or did a massive, fully-formed block of text appear in seconds? Revision History Audits check that the document was built organically; Drafting Playbacks (via the Draftback extension or equivalent) watch a student's typing and editing cadence. This design does not eliminate AI use — it makes the documentation of genuine writing process itself a graded deliverable.`,
+
+    dataset_interrogation: `Before a data visualization, research paper, or analytical memo is due, students must submit a separate one-page data source memo. In it, they name the dataset, its publisher, its year, and its sample size or scope — and confirm they can independently retrieve it. A student whose graph came entirely from an AI tool's internal claims, with no real dataset behind it, will not be able to produce this memo. The interrogation closes the loophole at its source: proof of a real dataset must exist before any visualization or analysis is allowed to proceed. This also teaches students the fundamental research habit of knowing where their numbers come from before they use them.`,
+
+    concept_integration_map: `For each course concept used in a written assignment, students submit a concept integration map alongside the paper: a sentence-by-sentence index stating exactly where in the paper each concept appears and how it changes the argument or recommendation at that specific location — not just where it is mentioned. A concept that was "Velcroed" in — dropped into the text without genuinely changing the reasoning — will have no sentence to point to, because it never actually changed anything. The map is submitted as a separate deliverable and graded alongside the paper. It targets the exact seam where borrowed language and a student's own reasoning either connect or fail to connect.`,
+
+    ai_first_draft: `The instructor generates a generic AI draft on the assignment topic and distributes it to the entire class as the starting point. The actual assignment is to take that draft apart: rewrite it with real, verifiable evidence; insert disciplinary frameworks correctly; correct factual errors; and restructure the argument so it connects evidence to conclusion. Students submit both the marked-up original and their revised version, with a revision memo explaining every significant change and why it was necessary. The gap between the AI output and the student's disciplinary revision becomes the central evidence of learning — and the AI draft's weaknesses become the curriculum.`,
+
+    prompt_engineering_log: `When an AI tool is used as part of an assignment workflow, the prompts themselves become a graded deliverable. Students submit a Prompt and Logic Log as an appendix: every prompt they entered, explicitly justified — why they wrote it that way, what formatting or scope decisions they made, how they verified the accuracy of the data fed into the tool, and what corrections they had to make to the AI's initial output. This changes what is being graded: not just the final product, but the quality of the human judgment exercised at every step of the AI-assisted process. Sophisticated prompting and critical revision of output become assessable skills in their own right.`
   };
 
   return templates[type] || `Students complete a ${(TYPE_LABELS[type]||type).toLowerCase()} activity focused on this outcome: "${truncLO}". Adapt the format, evidence requirements, and deliverables to your specific course and students. Consider how the task requires students to ${verb} in a way that is genuinely discipline-appropriate and resistant to surface-level responses.`;
@@ -1130,11 +1302,43 @@ function getAiRoleNote(aiRole, type) {
       default:"Provide students with AI-generated output relevant to this outcome — an essay, analysis, recommendation, code, image, argument — and ask them to evaluate it using course knowledge and disciplinary standards. Where is the AI credible? Where does it oversimplify, misapply a framework, or miss contextual nuance that a trained mind would catch? The critique IS the evidence of learning.",
       essay:"Have students fact-check, annotate, or formally critique an AI-generated essay on the course topic. Where does the AI get it right? Where does it fail — factually, interpretively, or disciplinarily? Their critique demonstrates what they actually know.",
       presentation:"Ask students to present a \"response\" to an AI-generated argument or analysis: where they agree, where they correct, and what knowledge or judgment the AI lacked. The presentation format forces them to make the critique legible to an audience.",
-      reflection:"Ask students to prompt an AI tool with the learning outcome and then reflect: Where was the AI's response credible? Where did their own disciplinary knowledge produce something the AI could not? This reflection makes expertise concrete and visible."
+      reflection:"Ask students to prompt an AI tool with the learning outcome and then reflect: Where was the AI's response credible? Where did their own disciplinary knowledge produce something the AI could not? This reflection makes expertise concrete and visible.",
+      hallucination_hunt:"The Hallucination Hunt is purpose-built for Subject of Critique: the AI is the subject and the student is the expert auditor. Grade on the quality of the verification process — which lookup strategies did the student use, what evidence confirmed or disproved each claim, and what did they learn about the rhetorical features that make hallucinated content look credible?",
+      bait_switch_source:"This assessment works precisely because AI summaries are designed to look authoritative. Grade on whether students identified the planted error AND on the reasoning they used — not just the correct answer. Award additional credit for students who identify secondary errors or misrepresentations the instructor did not deliberately plant.",
+      ai_output_deconstruction:"The AI Output Deconstruction IS a critique assessment: students annotate where the AI applied concepts superficially, hallucinated connections, or missed disciplinary nuance. Grade the annotation on the depth of disciplinary reasoning demonstrated, not on how many errors were found.",
+      citation_autopsy:"The Citation Autopsy operationalizes Subject of Critique for citation practice. Grade on the three-question audit for every source: whether the source said what the AI claimed, whether it was used appropriately, and whether the AI captured the researcher's tone of certainty or speculation. This is assessable, specific, and cannot be faked."
+    },
+    // Role notes for new types across all roles
+    _new_forbidden: {
+      viva_voce:"The Viva Voce is a Forbidden Tool design at its core: the live format makes AI assistance impossible in the moment that counts. Grade the oral defense on reasoning quality, disciplinary vocabulary, and ability to respond to unexpected follow-up questions — not on fluency or polish.",
+      blind_syllabus:"The Blind Syllabus Challenge works because AI cannot identify which framework is significant without access to the course's specific intellectual context. Grade on the precision and justification of the concept selection, not on whether students chose the \"right\" answer.",
+      in_class_writing:"In-Class Localized Writing removes the opportunity for AI assistance structurally, not through prohibition alone. Design prompts that reference class-specific material, and grade on the quality of disciplinary reasoning demonstrated under live conditions.",
+      proctored_concept_defense:"The Proctored Concept Defense reveals whether a student has a genuine personal narrative of learning. Grade on the specificity and authenticity of the account — a student who outsourced concept integration will have no story to tell.",
+      raw_data_exam:"The Raw Data Wrangling Exam confirms data competence before AI tools are permitted. Grade on the quality of variable selection, visualization logic, and caption reasoning — not on the polish of the output."
     }
   };
 
   const roleNotes = notes[aiRole] || notes.transparent;
+
+  // New forbidden-specific types: look up dedicated notes regardless of selected role
+  const forbiddenSpecific = ["viva_voce","blind_syllabus","in_class_writing","proctored_concept_defense","raw_data_exam","staged_writing"];
+  if (forbiddenSpecific.includes(type)) {
+    const fn = notes._new_forbidden[type];
+    if (fn) return fn;
+  }
+  // New critique-specific types
+  const critiqueSpecific = ["hallucination_hunt","bait_switch_source","ai_output_deconstruction","citation_autopsy"];
+  if (critiqueSpecific.includes(type) && notes.critique[type]) {
+    return notes.critique[type];
+  }
+  // Transparent-specific new types
+  if (type === "version_history_audit") return "The Version History Audit makes AI documentation a structural requirement rather than an honor-system policy. Grade on the richness and authenticity of the editing timeline — organic revision history is the evidence of genuine writing process.";
+  if (type === "dataset_interrogation") return "The Dataset Interrogation requires proof of a real source before any AI-assisted visualization can proceed. Grade on the specificity and verifiability of the data source memo — a student who cannot name and retrieve the dataset cannot continue.";
+  if (type === "concept_integration_map") return "The Concept Integration Map makes AI-assisted \"Velcroing\" of concepts visible and ungradeable. Grade on whether each concept genuinely changed the argument at the sentence level — not on whether it appears in the text.";
+  // Collaborator-specific new types
+  if (type === "ai_first_draft") return "The AI First Draft Revision makes the gap between AI output and disciplinary expertise the curriculum. Grade the revision memo as heavily as the revised draft — the reasoning behind each change is the evidence of learning.";
+  if (type === "prompt_engineering_log") return "The Prompt Engineering Log makes AI interaction itself a graded deliverable. Grade on the quality of justification for each prompt decision, the rigor of accuracy verification, and the thoughtfulness of corrections made to the AI's initial output.";
+
   return roleNotes[type] || roleNotes.default;
 }
 
@@ -1226,6 +1430,84 @@ function generateSparks(bloom, aiRole, analysis, courseLevel) {
 }
 
 /* ════════════════════════════════════════════════════════════════
+   DESIGN ADD-ONS
+════════════════════════════════════════════════════════════════ */
+const ADDON_POOL = [
+  // ── Universal ──
+  {
+    id:"two_stage_submission", tags:["universal"],
+    title:"Two-Stage Submission",
+    desc:"Require a rough draft submitted for low-stakes instructor or peer feedback before the final version is due. Students must demonstrate genuine revision — not resubmission — between stages. Grade the revision process as heavily as the final product: a revision memo explaining what changed and why is the most revealing deliverable in the sequence."
+  },
+  {
+    id:"so_what_requirement", tags:["universal"],
+    title:"The \"So What?\" Requirement",
+    desc:"Add a rubric line requiring that every argument, finding, or claim be followed by an explicit statement of its significance to the course question or real-world context. A paragraph that states a fact but does not connect it to the learning outcome loses credit regardless of accuracy. This single rubric addition significantly reduces AI-generated content that is technically correct but analytically hollow."
+  },
+  {
+    id:"metacognitive_reflection", tags:["universal"],
+    title:"Metacognitive Reflection Add-On",
+    desc:"Attach a short paragraph to any major assignment in which students explain their own decision-making process: why they structured the argument as they did, what they found hardest, and what they would do differently. This add-on is worth grading independently. A student who outsourced the thinking will find this paragraph nearly impossible to write with any specificity — it requires a genuine account of cognitive experience."
+  },
+  {
+    id:"randomized_prompt_variation", tags:["universal"],
+    title:"Randomized Prompt Variation",
+    desc:"Each student receives a slightly different version of the assignment prompt — a different case study, a different data point, a different stakeholder perspective, or a different constraint. Shared AI outputs, peer copying, and generic responses all become immediately detectable. The variation does not need to be large; even a single changed element (the country, the year, the policy type) is enough to make responses meaningfully distinct and discipline-specific."
+  },
+  // ── Role 01 — Forbidden Tool ──
+  {
+    id:"in_class_baseline", tags:["forbidden"],
+    title:"In-Class Baseline Writing",
+    desc:"Early in the semester, have students complete a short unassisted in-class writing task on the same topic or skill as a later major assignment. Store the results. When the final assignment is submitted, the baseline provides a reference point for the instructor to assess whether the writing voice, vocabulary, and argumentation are consistent with what the student demonstrated live. Discrepancies become a meaningful signal — and students who know the baseline exists tend to engage more authentically with the final submission."
+  },
+  {
+    id:"grading_matrix_shift", tags:["forbidden"],
+    title:"Restructuring the Grading Matrix",
+    desc:"Shift grade weight so that seventy percent or more of the final grade goes to the visible, unlaunerable steps: handwritten outlines, peer-review sheets, annotated source notes, in-class drafting activities. The final polished product is worth thirty percent or less. This removes the incentive for AI shortcuts structurally — the steps AI cannot do carry most of the grade, and the product AI can produce is worth the least."
+  },
+  // ── Role 02 — Transparent Partner ──
+  {
+    id:"prompt_log", tags:["transparent"],
+    title:"The Prompt Log",
+    desc:"Require students to submit every prompt they gave the AI tool as a separate appendix, with a sentence for each explaining why they wrote it that way — what they were trying to get the tool to do and why that approach. Sophisticated prompt design reflects disciplinary thinking; vague or generic prompts reveal the absence of it. The log is graded on the quality of the justification, not on whether the prompts produced good AI output."
+  },
+  {
+    id:"what_i_changed", tags:["transparent"],
+    title:"The \"What I Changed\" Annotation",
+    desc:"Students mark up the AI output they received — highlighting every edit they made to the AI's text and writing a marginal note explaining why each change was necessary. The annotation becomes a graded deliverable alongside the final product. A student who made no meaningful changes, or who cannot explain why a change was needed, has not exercised the disciplinary judgment that the Transparent Partner role is designed to develop."
+  },
+  {
+    id:"audit_trail", tags:["transparent"],
+    title:"The Audit Trail",
+    desc:"Assign a portion of the grade specifically to the research or AI use process rather than only the final product. Require students to submit: screenshots of the AI output they worked from, handwritten corrections and margin notes showing where they intervened, and cross-references to the original sources they used to verify or replace AI-generated claims. The Audit Trail makes the process visible, verifiable, and assessable — and removes the incentive to hide it."
+  },
+  // ── Role 03 — Required Collaborator ──
+  {
+    id:"ai_limitations_statement", tags:["collaborator"],
+    title:"AI Limitations Statement",
+    desc:"As part of any assignment that requires AI use, students must identify at least two specific places where the AI output was inadequate for the disciplinary task — factually wrong, conceptually shallow, contextually inappropriate, or missing a nuance that the course material would catch — and explain in writing how they compensated. This requirement makes critical evaluation of AI output a graded skill, and ensures students engage with the tool as a collaborator to be corrected, not an answer to be submitted."
+  },
+  // ── Role 04 — Subject of Critique ──
+  {
+    id:"counter_prompt_challenge", tags:["critique"],
+    title:"Counter-Prompt Challenge",
+    desc:"After evaluating AI output and identifying its errors or limitations, students write a better prompt that would have avoided the specific problems they found — and explain why their revised prompt would produce a more disciplinarily accurate response. This requires students to understand both what went wrong and why, and to translate that understanding into actionable prompt design. It teaches AI literacy as a discipline-specific skill rather than a generic technical competence.",
+  },
+  {
+    id:"citation_format_loophole", tags:["critique","transparent"],
+    title:"Closing the Citation Format Loophole",
+    desc:"Separate citation formatting from citation verification in the grading criteria. A correctly formatted APA or Chicago citation earns zero credit until the student can also confirm the source exists and says what the paper claims it says. Require a short verification note next to every citation: where the source was accessed and one sentence confirming its claim matches the paper's use. If a student asked an AI tool to format citations, this step forces a second, independent pass that formatting alone cannot fake."
+  }
+];
+
+function generateAddOns(aiRole) {
+  const relevant = ADDON_POOL.filter(a =>
+    a.tags.includes("universal") || a.tags.includes(aiRole)
+  );
+  return relevant;
+}
+
+/* ════════════════════════════════════════════════════════════════
    PROMPT GENERATOR
 ════════════════════════════════════════════════════════════════ */
 function buildPrompt(outcome, bloom, courseLevel, modality, aiRole, school, program, cardTitles) {
@@ -1288,28 +1570,32 @@ function generateAndRender() {
   // Populate LO display
   document.getElementById("loText").textContent = outcome;
 
-  // Build cards
+  // Build cards (up to 8; first 4 shown, rest hidden behind Show More)
   const grid = document.getElementById("cardsGrid");
   grid.innerHTML = "";
+  _cardCopyTexts.length = 0; // reset store for this generation
   const cardTitles = [];
 
-  types.forEach(type => {
+  types.forEach((type, cardIdx) => {
     const base  = AI_RISK_BASE[type];
     const risk  = computeRisk(base, bloom, aiRole, modality);
     const desc  = getDescription(type, bloom, outcome, context, analysis);
     const scaffold = getScaffoldNote(type, bloom, courseLevel);
     const aiNote = getAiRoleNote(aiRole, type);
     const title = TYPE_LABELS[type] || type;
-    cardTitles.push(title);
+    if (cardIdx < 4) cardTitles.push(title); // only primary 4 in prompt
+
+    // Store copy text by index — safe against any special characters in generated text
+    _cardCopyTexts[cardIdx] = title + '\n\n' + desc + '\n\nScaffolding note: ' + scaffold + '\n\nAI Role (' + aiRole + '): ' + aiNote;
 
     const stakes = ["analyze","evaluate","create"].includes(bloom) ? "High" : ["apply"].includes(bloom) ? "Medium" : "Low";
     const weightRanges = { remember:"5–10%", understand:"10–15%", apply:"15–25%", analyze:"15–25%", evaluate:"20–35%", create:"20–40%" };
-    const gradeEffort = ["essay","project_individual","project_group","portfolio","reflection","policy_brief","creative_artifact"].includes(type) ? "High grading effort" : ["quiz","open_exam","participation"].includes(type) ? "Low grading effort" : "Moderate grading effort";
+    const gradeEffort = ["essay","project_individual","project_group","portfolio","reflection","policy_brief","creative_artifact","staged_writing","version_history_audit","dataset_interrogation","concept_integration_map","ai_first_draft","prompt_engineering_log","citation_autopsy"].includes(type) ? "High grading effort" : ["quiz","open_exam","participation","blind_syllabus","in_class_writing","raw_data_exam"].includes(type) ? "Low grading effort" : "Moderate grading effort";
 
     const card = document.createElement("div");
-    card.className = "card";
+    card.className = "card" + (cardIdx >= 4 ? " card-hidden" : "");
     card.innerHTML = `
-      <button class="copy-card-btn" onclick="copyCard(this, \`${escapeForAttr(title + '\n\n' + desc + '\n\nScaffolding note: ' + scaffold + '\n\nAI Role (' + aiRole + '): ' + aiNote)}\`)">Copy</button>
+      <button class="copy-card-btn" onclick="copyCard(this, ${cardIdx})">Copy</button>
       <div class="card-type">${TYPE_LABELS[type] || type}</div>
       <div class="card-title">${title}</div>
       <div class="card-chips">
@@ -1329,6 +1615,35 @@ function generateAndRender() {
       </div>`;
     grid.appendChild(card);
   });
+
+  // Show More button
+  const showMoreWrap = document.getElementById("showMoreWrap");
+  if (types.length > 4) {
+    showMoreWrap.style.display = "block";
+    const btn = document.getElementById("showMoreBtn");
+    btn.textContent = "Show More Suggestions ↓";
+    btn.dataset.expanded = "false";
+  } else {
+    showMoreWrap.style.display = "none";
+  }
+
+  // Design Add-Ons
+  const addons = generateAddOns(aiRole);
+  const addonsGrid = document.getElementById("addonsGrid");
+  addonsGrid.innerHTML = "";
+  const _addonTexts = [];
+  addons.forEach((addon, i) => {
+    _addonTexts[i] = addon.title + "\n\n" + addon.desc;
+    const el = document.createElement("div");
+    el.className = "addon-card";
+    el.innerHTML = `
+      <div class="addon-tag">Design Add-On</div>
+      <div class="addon-title">${addon.title}</div>
+      <div class="addon-desc">${addon.desc}</div>
+      <button class="addon-copy-btn" onclick="copyAddon(this, ${i})">Copy</button>`;
+    addonsGrid.appendChild(el);
+  });
+  window._addonTexts = _addonTexts;
 
   // Spark questions
   const sparks = generateSparks(bloom, aiRole, analysis, courseLevel);
@@ -1362,6 +1677,24 @@ function generateAndRender() {
   setTimeout(() => section.scrollIntoView({ behavior:"smooth", block:"start" }), 80);
 }
 
+function toggleShowMore() {
+  const btn = document.getElementById("showMoreBtn");
+  const expanded = btn.dataset.expanded === "true";
+  document.querySelectorAll(".card-hidden").forEach(c => {
+    c.style.display = expanded ? "none" : "flex";
+  });
+  btn.dataset.expanded = expanded ? "false" : "true";
+  btn.textContent = expanded ? "Show More Suggestions ↓" : "Show Fewer ↑";
+}
+
+function copyAddon(btn, idx) {
+  const text = (window._addonTexts || [])[idx] || "";
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent; btn.textContent = "Copied!";
+    setTimeout(() => btn.textContent = orig, 2000);
+  }).catch(() => execCommandFallback(text));
+}
+
 function getRoleName(aiRole) {
   return {forbidden:"AI as Forbidden Tool",transparent:"AI as Transparent Partner",collaborator:"AI as Required Collaborator",critique:"AI as Subject of Critique"}[aiRole] || aiRole;
 }
@@ -1381,13 +1714,48 @@ function toggleTheme() {
 }
 
 function copyPrompt(btn) {
-  navigator.clipboard.writeText(currentPromptText).then(() => {
-    const orig = btn.textContent; btn.textContent = "Copied!";
-    setTimeout(() => btn.textContent = orig, 2200);
-  }).catch(() => alert("Copy failed — you can select and copy the text manually."));
+  // Read directly from the DOM as a safety net (guards against stale currentPromptText)
+  const text = currentPromptText || document.getElementById("promptBox").textContent || "";
+  if (!text.trim()) return;
+
+  const finish = (success) => {
+    if (success) {
+      const orig = btn.textContent; btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = orig, 2200);
+    } else {
+      alert("Copy failed — you can select the prompt text above and copy it manually (Ctrl/Cmd + C).");
+    }
+  };
+
+  // clipboard API requires a secure context (HTTPS / localhost);
+  // fall back to execCommand for file:// or other non-secure origins
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => finish(true)).catch(() => {
+      execCommandFallback(text) ? finish(true) : finish(false);
+    });
+  } else {
+    execCommandFallback(text) ? finish(true) : finish(false);
+  }
 }
 
-function copyCard(btn, text) {
+function execCommandFallback(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;opacity:0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+// Card copy texts stored by index — avoids escaping issues with inline onclick attributes
+const _cardCopyTexts = [];
+
+function copyCard(btn, idx) {
+  const text = _cardCopyTexts[idx] || "";
   navigator.clipboard.writeText(text).then(() => {
     const orig = btn.textContent; btn.textContent = "Copied!";
     setTimeout(() => btn.textContent = orig, 2000);
